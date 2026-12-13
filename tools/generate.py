@@ -12,10 +12,10 @@ surfaces = {'Background': 'f3f3f1', 'ButtonBackground': 'ffffff',
             'ViewBackground': 'ffffff', 'TooltipBackground': 'ffffff'}
 
 
-def palette():
-    text = """[General]
-ColorScheme=Takt
-Name=Takt
+def palette(name='Takt', filename='Takt', accent='d52418', deep='a51c13', hover='e85b51'):
+    text = f"""[General]
+ColorScheme={filename}
+Name={name}
 shadeSortColumn=true
 
 [KDE]
@@ -45,7 +45,7 @@ Enable=false
     for group, base, alternate in [
         ('Window', surfaces['Background'], 'e5e5e3'), ('View', surfaces['ViewBackground'], 'f6f6f5'),
         ('Button', surfaces['ButtonBackground'], 'e5e5e3'), ('Tooltip', surfaces['TooltipBackground'], 'f3f3f1'),
-        ('Selection', 'd52418', 'a51c13'), ('Complementary', surfaces['ButtonBackground'], 'e5e5e3'),
+        ('Selection', accent, deep), ('Complementary', surfaces['ButtonBackground'], 'e5e5e3'),
         ('Header', surfaces['Background'], 'e5e5e3'), ('Header][Inactive', surfaces['Background'], 'e5e5e3')
     ]:
         selected = group == 'Selection'
@@ -53,18 +53,19 @@ Enable=false
         for key, value in dict(BackgroundNormal=base, BackgroundAlternate=alternate,
                                ForegroundNormal='ffffff' if selected else '161616',
                                ForegroundInactive='dae4ed' if selected else '525252',
-                               ForegroundLink='ffffff' if selected else 'a51c13',
+                               ForegroundLink='ffffff' if selected else deep,
                                ForegroundVisited='f4dbff' if selected else '694357',
                                ForegroundNegative='ffbdb9' if selected else 'da1e28',
                                ForegroundNeutral='ffe6b7' if selected else '8a3800',
                                ForegroundPositive='b8ffcd' if selected else '0e6027',
-                               DecorationFocus='d52418', DecorationHover='e85b51').items():
+                               DecorationFocus=accent, DecorationHover=hover).items():
             section += key + '=' + ','.join(map(str, bytes.fromhex(value))) + '\n'
         text += section
         if not selected:
             style += ''.join(line for line in section.splitlines(True) if not line.startswith('Decoration'))
-    (STYLE / 'colors').write_text(style)
-    (SHARE / 'color-schemes/Takt.colors').write_text(text)
+    if filename == 'Takt':
+        (STYLE / 'colors').write_text(style)
+    (SHARE / 'color-schemes' / f'{filename}.colors').write_text(text)
 
 
 def rect(x, y, w, h, fill, extra=''):
@@ -270,6 +271,10 @@ def controls():
 
 if __name__ == '__main__':
     palette()
+    palette('Takt Plum', 'TaktPlum', '70435f', '59364e', '86516f')
+    palette('Takt Rose', 'TaktRose', 'af1d66', '85184f', 'c22f7a')
+    palette('Takt Blue', 'TaktBlue', '1856bd', '17458e', '326dcc')
+    palette('Takt Graphite', 'TaktGraphite', '393939', '252525', '565656')
     panels()
     controls()
     for asset in ('button', 'bar_meter_horizontal', 'frame'):

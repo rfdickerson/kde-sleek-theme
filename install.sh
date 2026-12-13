@@ -8,6 +8,10 @@ packages=(
     plasma/look-and-feel/org.takt.desktop
     plasma/plasmoids/org.takt.dashboard
     color-schemes/Takt.colors
+    color-schemes/TaktPlum.colors
+    color-schemes/TaktRose.colors
+    color-schemes/TaktBlue.colors
+    color-schemes/TaktGraphite.colors
     kwin/decorations/org.takt.kwin
     icons/Takt
     konsole/TaktPlum.colorscheme

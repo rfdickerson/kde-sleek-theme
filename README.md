@@ -30,6 +30,18 @@ Install **IBM Plex Sans** and **IBM Plex Mono** before applying the global theme
 | **Wallpaper** | Choose a solid neutral gray such as **`#E4E4E1`** to match the preview and keep the white cards distinct. |
 | **Animation speed** | Start with Plasma’s default speed. Choose **Instant** if you prefer a still dashboard with live readings. |
 
+## Included color schemes
+
+The installer adds five light schemes under **System Settings → Colors & Themes → Colors**. They share Takt’s paper-white surfaces. To use a scheme’s own highlight, set **Accent color** to **From current color scheme**.
+
+| Scheme | Accent |
+| --- | --- |
+| **Takt** | Swiss red `#D52418` |
+| **Takt Plum** | Deep plum `#70435F`, matching the window frame and Konsole profile |
+| **Takt Rose** | Magenta rose `#AF1D66` |
+| **Takt Blue** | Cobalt blue `#1856BD` |
+| **Takt Graphite** | Neutral charcoal `#393939` |
+
 ## Windows and type
 
 ![Active and inactive Takt windows in KDE’s decoration preview](windows.png)
