@@ -3,7 +3,7 @@
         "Id": "org.takt.dashboard",
         "Name": "Takt Dashboard",
         "Description": "Clock, system monitor, forecast, media, power and network cards",
-        "Version": "1.6.0",
+        "Version": "1.6.1",
         "License": "MIT",
         "Category": "System Information",
         "Icon": "view-dashboard"

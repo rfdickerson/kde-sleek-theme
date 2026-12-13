@@ -72,6 +72,21 @@ TestCase {
         compare(reading.fontInfo.family, "IBM Plex Mono")
         compare(title.fontInfo.family, "IBM Plex Sans")
     }
+    function test_power_menu() {
+        board.mode = 5
+        board.width = 624
+        board.height = 304
+        const power = cards(board)[0]
+        power.sample = {source:"On battery", percent:78, status:"On battery"}
+        const control = findChild(power, "powerMode")
+        control.popup.open()
+        tryVerify(() => control.popup.visible && control.popup.contentItem.contentHeight >= 32)
+        compare(control.popup.background.color, "#ffffff")
+        control.popup.close()
+        board.mode = 0
+        board.width = 1248
+        board.height = 952
+    }
     function test_battery_status() {
         board.mode = 5
         const power = cards(board)[0]

@@ -55,6 +55,7 @@ Card {
         Label { x: 300; anchors.verticalCenter: profilesMenu.verticalCenter; text: "Power mode" }
         QQC.ComboBox {
             id: profilesMenu
+            objectName: "powerMode"
             anchors.right: parent.right; anchors.bottom: parent.bottom
             width: 144; height: 36; leftPadding: 12; rightPadding: 30
             model: power.sample ? ["balanced"] : profiles.profiles
@@ -75,6 +76,44 @@ Card {
                 width: 14; kind: "right"; ink: power.ink
                 rotation: profilesMenu.popup.visible ? 270 : 90
                 Behavior on rotation { NumberAnimation { duration: power.transitionMs; easing.type: Easing.OutCubic } }
+            }
+            popup: QQC.Popup {
+                y: profilesMenu.height + 4
+                width: profilesMenu.width
+                padding: 4
+                implicitHeight: menuRows.contentHeight + topPadding + bottomPadding
+                contentItem: ListView {
+                    id: menuRows
+                    clip: true
+                    model: profilesMenu.delegateModel
+                    currentIndex: profilesMenu.highlightedIndex
+                }
+                background: Rectangle {
+                    color: "#ffffff"
+                    border.color: "#858582"
+                }
+            }
+            delegate: QQC.ItemDelegate {
+                id: profileRow
+                required property int index
+                required property string modelData
+                width: ListView.view.width
+                height: 32
+                leftPadding: 10; rightPadding: 10
+                text: power.pretty(modelData)
+                highlighted: profilesMenu.highlightedIndex === index
+                contentItem: Label {
+                    text: profileRow.text
+                    strong: profilesMenu.currentIndex === profileRow.index
+                }
+                background: Rectangle {
+                    color: profileRow.highlighted || profileRow.hovered ? "#f0e6ed" : "#ffffff"
+                    Rectangle {
+                        visible: profileRow.highlighted || profileRow.hovered
+                        anchors.left: parent.left
+                        width: 3; height: parent.height; color: "#70435f"
+                    }
+                }
             }
             contentItem: Label { text: power.pretty(profilesMenu.currentText); color: power.ink; strong: true; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11 }
         }

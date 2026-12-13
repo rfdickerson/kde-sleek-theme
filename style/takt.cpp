@@ -221,6 +221,11 @@ public:
         const QRect r = o->rect;
         const auto state = o->state;
         const QColor accent = o->palette.highlight().color();
+        if (pe == PE_PanelMenu || pe == PE_FrameMenu) {
+            if (pe == PE_PanelMenu) p->fillRect(r, paper);
+            frame(p, r, edge);
+            return;
+        }
         if (pe == PE_FrameFocusRect && inside(w, "KItemListContainer")) {
             focusFrame(p, r, accent);
             return;
@@ -315,14 +320,27 @@ public:
             p->fillRect(r, o->state & (State_MouseOver | State_Sunken) ? ink : edge);
             return;
         }
-        if (ce == CE_MenuItem && (o->state & State_Selected)) {
+        if (ce == CE_MenuItem || ce == CE_MenuBarItem) {
             if (auto *item = qstyleoption_cast<const QStyleOptionMenuItem *>(o)) {
-                auto selected = *item;
-                QColor tint = item->palette.highlight().color();
-                tint.setAlpha(48);
-                selected.palette.setColor(QPalette::Highlight, tint);
-                selected.palette.setColor(QPalette::HighlightedText, ink);
-                return QProxyStyle::drawControl(ce, &selected, p, w);
+                const QRect area = item->rect;
+                if (item->menuItemType == QStyleOptionMenuItem::Separator && item->text.isEmpty()) {
+                    p->fillRect(area.left() + 12,
+                                area.center().y(), qMax(0, area.width() - 24), 1, line);
+                    return;
+                }
+                if ((item->state & State_Enabled) && (item->state & (State_Selected | State_Sunken))) {
+                    constexpr QRgb plum = 0xff70435f, plumTint = 0xfff0e6ed;
+                    auto selected = *item;
+                    selected.palette.setColor(QPalette::Highlight, plumTint);
+                    selected.palette.setColor(QPalette::HighlightedText, ink);
+                    p->save();
+                    p->fillRect(area, plumTint);
+                    QProxyStyle::drawControl(ce, &selected, p, w);
+                    const QRect rail(area.topLeft(), QSize(qMin(3, area.width()), area.height()));
+                    p->fillRect(visualRect(item->direction, area, rail), plum);
+                    p->restore();
+                    return;
+                }
             }
         }
         if (ce == CE_ProgressBar) {

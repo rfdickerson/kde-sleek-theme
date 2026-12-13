@@ -6,7 +6,7 @@ Takt is a light, Swiss-inspired theme for Plasma 6. Bold IBM Plex headings, fine
 
 ## Use it
 
-1. From the unpacked folder, run `bash install.sh` as your usual desktop user. The installer copies six packages into your XDG data directory, normally `~/.local/share`.
+1. From the unpacked folder, run `bash install.sh` as your usual desktop user. The installer copies the theme packages into your XDG data directory, normally `~/.local/share`.
 2. Open **System Settings → Colors & Themes → Global Theme**. Choose **Takt** and apply the appearance settings. Or choose **Takt** separately in **Plasma Style** and **Colors**.
 3. Right-click the desktop, open **Add Widgets**, and drag **Takt Dashboard** onto your desktop. The widget also works with other Plasma styles.
 4. The dashboard requests 1248 × 952 logical pixels for the illustrated layout. If an existing widget looks small, resize it to that size. Plasma applies the display scale automatically. The 24-pixel gaps scale with the dashboard. Narrow and portrait widgets switch to one column. Short views scroll vertically so labels stay readable. For separate cards, add several copies and choose one card in each widget’s settings.
@@ -17,11 +17,24 @@ Takt uses new package IDs. If you used the theme under its previous name, the ol
 
 The global theme selects the Plasma style, color scheme, Takt icons, fonts and KWin decoration. Breeze supplies icons outside the Carbon set. Use **Plasma Style** alone to keep your current fonts and window borders. Wallpaper and desktop layout stay yours. The preview uses a neutral gray background (`#E4E4E1`).
 
+## Recommended KDE settings
+
+Install **IBM Plex Sans** and **IBM Plex Mono** before applying the global theme. On Fedora, install `ibm-plex-sans-fonts` and `ibm-plex-mono-fonts`. The fonts are available from [IBM Plex](https://github.com/IBM/plex).
+
+| KDE setting | Recommended setup |
+| --- | --- |
+| **Fonts** | Use **IBM Plex Sans Regular 10 pt** for general text and menus, **Medium 10 pt** for toolbars, **Semibold 10 pt** for window titles and **Regular 9 pt** for the smallest readable font. Use **IBM Plex Mono 10 pt** for fixed-width text. These are the global theme defaults. The optional Takt Plum profile uses **IBM Plex Mono 11 pt** in Konsole. |
+| **Colors & Themes** | Apply the **Takt** global theme to get the matching Plasma style, light color scheme, icon theme and window decoration together. For the combination shown in the pink preview, set a custom accent of **`#E22686`**. The theme’s default accent is Swiss red **`#D52418`**. |
+| **Window Decorations** | For the sparse layout shown in the theme, keep the window menu button on the left and minimize, maximize and close on the right. |
+| **Display Configuration** | Use the monitor’s native resolution and choose a scale that makes desktop text comfortable. The dashboard was tested at **100%, 145% and 200%**. At 145%, start with a dashboard size of about **1248 × 952 logical pixels** and adjust it to fit your desktop. |
+| **Wallpaper** | Choose a solid neutral gray such as **`#E4E4E1`** to match the preview and keep the white cards distinct. |
+| **Animation speed** | Start with Plasma’s default speed. Choose **Instant** if you prefer a still dashboard with live readings. |
+
 ## Windows and type
 
 ![Active and inactive Takt windows in KDE’s decoration preview](windows.png)
 
-The Takt window decoration uses KWin’s Aurorae QML engine. It follows your configured title bar button order and border size. Active windows have an edge-to-edge plum title bar with a subtle vertical gradient with white text and a stripe in the KDE highlight color. Inactive windows use light gray with muted text. The flat window controls span the title bar height. Hovering over Close turns its background red. Dolphin’s folder icon switches from pale pink to plum when the window loses focus.
+The Takt window decoration uses KWin’s Aurorae QML engine. It follows your configured title bar button order and border size. Active windows have an edge-to-edge plum title bar with a subtle vertical gradient, white text and a stripe in the KDE highlight color. Inactive windows use light gray with muted text. The flat window controls span the title bar height. Hovering over Close turns its background red. Dolphin’s folder icon switches from pale pink to plum when the window loses focus.
 
 Select **Takt** under **Colors** for light application toolbars. Applications that draw their own title bars or use their own palettes may keep their own styling.
 
@@ -37,11 +50,9 @@ After installing the theme, run `python3 dolphin/apply.py` for a new profile or 
 
 The launcher scopes the native style and stylesheet to Dolphin. Plain `dolphin` uses the desktop application style. Other Qt 6 Widgets applications can opt in individually. For example, run `QT_PLUGIN_PATH="$HOME/.local/share/takt/qt6${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}" kdialog -style Takt --msgbox "Takt"`. The plugin draws selection, header, tab, button, text field, progress and menu states and delegates other controls to Breeze or Fusion.
 
-For the pink variant, select **#E22686** in KDE’s **Colors** settings. KDE may lighten the selection color for readability. For a single folder button next to the caption, keep only the window menu on the left in **Window Decorations → Titlebar Buttons**.
-
 The profile preserves existing custom launchers and toolbars by stopping if it finds one. To undo this profile before removing Takt, run `python3 dolphin/apply.py --restore`. This restores the saved Dolphin preferences if they still match the profile and leaves your KDE color and button choices alone.
 
-Install **IBM Plex Sans** and **IBM Plex Mono** for the intended appearance. The fonts are available from [IBM Plex](https://github.com/IBM/plex) and are not bundled. On Fedora, the packages are `ibm-plex-sans-fonts` and `ibm-plex-mono-fonts`. Plex Sans uses 10pt for general text, menus and semibold window titles. The dashboard uses 21px section headings and 13px labels. The clock, temperature and percentages use bold Plex Sans. Plex Mono aligns chart labels, sensor details and media times.
+The dashboard uses 21px section headings and 13px labels. The clock, temperature and percentages use bold Plex Sans. Plex Mono aligns chart labels, sensor details and media times.
 
 ![Plasma controls rendered with the Takt style](controls.png)
 
@@ -52,6 +63,10 @@ Install **IBM Plex Sans** and **IBM Plex Mono** for the intended appearance. The
 The clock crossfades at each minute and the calendar slides between months. System charts scroll between samples. The current weather icon moves while the forecast stays still. Cover art fades in once loaded, and playback progress moves between player updates. Charge levels ease into place. The signal indicator responds to strength changes and transfer arrows move when active rates change.
 
 Transitions follow Plasma’s animation speed. Choose **Instant** to disable motion while keeping live readings. Continuous animations pause when their cards scroll out of view.
+
+## Konsole
+
+Select the **Takt Plum** profile in Konsole for an opaque paper-white terminal, IBM Plex Mono, a plum cursor and ANSI colors chosen for legibility on a light background.
 
 ## Card behavior
 
