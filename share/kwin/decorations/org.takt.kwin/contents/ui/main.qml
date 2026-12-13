@@ -12,10 +12,34 @@ Decoration {
     readonly property bool full: decoration.client.maximized
     readonly property bool focused: decoration.client.active
     readonly property color accent: Kirigami.Theme.highlightColor
+    readonly property color titleTint: readableTint(accent)
+    readonly property color titleShade: Qt.darker(titleTint, 1.22)
+
+    function luminance(color) {
+        function linear(value) {
+            return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4)
+        }
+        return 0.2126 * linear(color.r) + 0.7152 * linear(color.g) + 0.0722 * linear(color.b)
+    }
+
+    function readableTint(color) {
+        // Keep at least 4.5:1 contrast against the light title-bar controls.
+        if (luminance(color) <= 0.168) return color
+        let low = 0
+        let high = 1
+        for (let i = 0; i < 12; ++i) {
+            const scale = (low + high) / 2
+            const tint = Qt.rgba(color.r * scale, color.g * scale, color.b * scale, 1)
+            if (luminance(tint) <= 0.168) low = scale
+            else high = scale
+        }
+        return Qt.rgba(color.r * low, color.g * low, color.b * low, 1)
+    }
     readonly property bool dolphin: /(?:^|\s)Dolphin$/.test(decoration.client.caption)
-    readonly property int trim: [0,0,3,5,8,12,18,27,40][decorationSettings.borderSize] ?? 5
-    readonly property int sill: decorationSettings.borderSize === DecorationOptions.BorderNoSides ? 4 : trim
+    readonly property int trim: [0,0,7,9,12,16,22,31,44][decorationSettings.borderSize] ?? 9
+    readonly property int sill: decorationSettings.borderSize === DecorationOptions.BorderNoSides ? 8 : trim
     readonly property int buttonHeight: Math.max(38, 2 * Math.ceil(caption.implicitHeight / 2) + 16)
+    readonly property color frameEdge: focused ? titleShade : "#858582"
     readonly property int stripeHeight: 2
     readonly property int railHeight: buttonHeight + stripeHeight
 
@@ -68,21 +92,30 @@ Decoration {
         anchors.bottomMargin: frame.full ? 0 : frame.padding.bottom
         visible: !frame.full
         color: "#f3f3f1"
-        border.color: frame.focused ? "#553249" : "#858582"
+    }
+    // Paint the outer edges above both surfaces so the accent stripe
+    // cannot interrupt the outline where the title bar meets the sides.
+    Item {
+        anchors.fill: body
+        visible: !frame.full
+        z: 1
+        component Edge: Rectangle { color: frame.frameEdge }
+        Edge { anchors.left: parent.left; height: parent.height; width: frame.trim > 0 ? 1 : 0 }
+        Edge { anchors.right: parent.right; height: parent.height; width: frame.trim > 0 ? 1 : 0 }
+        Edge { anchors.top: parent.top; width: parent.width; height: frame.trim > 0 ? 1 : 0 }
+        Edge { anchors.bottom: parent.bottom; width: parent.width; height: frame.sill > 0 ? 1 : 0 }
     }
     Rectangle {
         id: rail
         x: body.x; y: body.y
         width: body.width; height: frame.railHeight
         color: "#f3f3f1"
-        gradient: frame.focused ? plumGradient : null
+        gradient: frame.focused ? accentGradient : null
         Gradient {
-            id: plumGradient
-            GradientStop { position: 0; color: "#70435f" }
-            GradientStop { position: 1; color: "#59364e" }
+            id: accentGradient
+            GradientStop { position: 0; color: frame.titleTint }
+            GradientStop { position: 1; color: frame.titleShade }
         }
-        border.color: frame.focused ? "#553249" : "#858582"
-        border.width: frame.full || frame.trim === 0 ? 0 : 1
         clip: true
         Rectangle {
             anchors.bottom: parent.bottom

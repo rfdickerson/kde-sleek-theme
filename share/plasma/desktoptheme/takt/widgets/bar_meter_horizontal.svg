@@ -3,6 +3,7 @@
 <style id="current-color-scheme" type="text/css">
 .ColorScheme-Highlight { color: #d52418; }
 </style>
+<linearGradient id="fill-shade" x2="0" y2="1"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
 </defs>
 <rect x="76" y="0" width="2" height="2" fill="#ff00cc" id="hint-tile-center"/>
 <rect x="76" y="3" width="6" height="6" fill="#ff00cc" id="hint-bar-size"/>
@@ -22,12 +23,12 @@
 <rect id="bar-active-topleft" x="0" y="38" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
 <rect id="bar-active-top" x="1" y="38" width="12" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
 <rect id="bar-active-topright" x="13" y="38" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
-<rect id="bar-active-left" x="0" y="39" width="1" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
-<rect id="bar-active-center" x="1" y="39" width="12" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
-<rect id="bar-active-right" x="13" y="39" width="1" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
-<rect id="bar-active-bottomleft" x="0" y="51" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
-<rect id="bar-active-bottom" x="1" y="51" width="12" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
-<rect id="bar-active-bottomright" x="13" y="51" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
+<g id="bar-active-left"><rect x="0" y="39" width="1" height="12" class="ColorScheme-Highlight" fill="currentColor"/><rect x="0" y="39" width="1" height="12" fill="url(#fill-shade)"/></g>
+<g id="bar-active-center"><rect x="1" y="39" width="12" height="12" class="ColorScheme-Highlight" fill="currentColor"/><rect x="1" y="39" width="12" height="12" fill="url(#fill-shade)"/></g>
+<g id="bar-active-right"><rect x="13" y="39" width="1" height="12" class="ColorScheme-Highlight" fill="currentColor"/><rect x="13" y="39" width="1" height="12" fill="url(#fill-shade)"/></g>
+<g id="bar-active-bottomleft"><rect x="0" y="51" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/><rect x="0" y="51" width="1" height="1" fill="#000" fill-opacity=".12"/></g>
+<g id="bar-active-bottom"><rect x="1" y="51" width="12" height="1" class="ColorScheme-Highlight" fill="currentColor"/><rect x="1" y="51" width="12" height="1" fill="#000" fill-opacity=".12"/></g>
+<g id="bar-active-bottomright"><rect x="13" y="51" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/><rect x="13" y="51" width="1" height="1" fill="#000" fill-opacity=".12"/></g>
 <rect x="76" y="56" width="1" height="2" fill="#ff00cc" id="bar-active-hint-left-margin"/>
 <rect x="76" y="59" width="1" height="2" fill="#ff00cc" id="bar-active-hint-right-margin"/>
 <rect x="76" y="62" width="2" height="1" fill="#ff00cc" id="bar-active-hint-top-margin"/>

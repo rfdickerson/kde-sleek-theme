@@ -79,6 +79,25 @@ void testFlatControls(QStyle *style, const QPalette &palette) {
     }
 }
 
+void testTabEdges(QStyle *style, const QPalette &palette) {
+    QImage image(80, 36, QImage::Format_ARGB32);
+    QStyleOptionTab tab;
+    tab.rect = image.rect();
+    tab.palette = palette;
+    tab.state = QStyle::State_Enabled | QStyle::State_Selected;
+    const QPoint edges[] = {{40, 1}, {40, 34}, {1, 18}, {78, 18}};
+    const QTabBar::Shape shapes[] = {
+        QTabBar::RoundedNorth, QTabBar::RoundedSouth, QTabBar::RoundedWest, QTabBar::RoundedEast
+    };
+    for (int i = 0; i < 4; ++i) {
+        tab.shape = shapes[i];
+        QPainter painter(&image);
+        style->drawControl(QStyle::CE_TabBarTabShape, &tab, &painter);
+        assert(image.pixelColor(edges[i]) == palette.highlight().color());
+        assert(image.pixelColor(40, 18) == Qt::white);
+    }
+}
+
 int main(int argc, char **argv) {
     QApplication app(argc, argv);
     auto *style = QStyleFactory::create("Takt");
@@ -96,6 +115,7 @@ int main(int argc, char **argv) {
     assert(palette.highlight().color() == pink);
     testSelection(style, palette);
     testFlatControls(style, palette);
+    testTabEdges(style, palette);
 
     QImage image(100,20,QImage::Format_ARGB32);
     QStyleOptionProgressBar bar;

@@ -221,6 +221,11 @@ public:
         const QRect r = o->rect;
         const auto state = o->state;
         const QColor accent = o->palette.highlight().color();
+        if (pe == PE_PanelStatusBar) {
+            p->fillRect(r, panel);
+            p->fillRect(r.left(), r.top(), r.width(), 1, line);
+            return;
+        }
         if (pe == PE_PanelMenu || pe == PE_FrameMenu) {
             if (pe == PE_PanelMenu) p->fillRect(r, paper);
             frame(p, r, edge);
@@ -305,15 +310,40 @@ public:
                      const QWidget *w = nullptr) const override {
         if (ce == CE_TabBarTabShape) {
             const auto *tab = qstyleoption_cast<const QStyleOptionTab *>(o);
-            if (tab && tab->shape == QTabBar::RoundedNorth) {
-                const QRect r = o->rect;
-                const bool selected = o->state & State_Selected;
-                p->fillRect(r, selected ? paper : panel);
+            if (tab) {
+                const QRect r = tab->rect;
+                const bool selected = tab->state & State_Selected;
+                const bool hovered = (tab->state & State_MouseOver) && (tab->state & State_Enabled);
+                p->fillRect(r, selected ? paper : hovered ? 0xffeaeae8 : panel);
                 frame(p, r, line);
-                if (selected || (o->state & State_MouseOver))
-                    p->fillRect(r.left(), r.top(), r.width(), selected ? 3 : 1, o->palette.highlight());
+                if (selected || hovered) {
+                    const int thickness = selected ? 3 : 1;
+                    QRect indicator;
+                    switch (tab->shape) {
+                    case QTabBar::RoundedSouth:
+                    case QTabBar::TriangularSouth:
+                        indicator = QRect(r.left(), r.bottom() - thickness + 1, r.width(), thickness);
+                        break;
+                    case QTabBar::RoundedWest:
+                    case QTabBar::TriangularWest:
+                        indicator = QRect(r.left(), r.top(), thickness, r.height());
+                        break;
+                    case QTabBar::RoundedEast:
+                    case QTabBar::TriangularEast:
+                        indicator = QRect(r.right() - thickness + 1, r.top(), thickness, r.height());
+                        break;
+                    default:
+                        indicator = QRect(r.left(), r.top(), r.width(), thickness);
+                        break;
+                    }
+                    p->fillRect(indicator.intersected(r), tab->palette.highlight());
+                }
                 return;
             }
+        }
+        if (ce == CE_ToolBar) {
+            p->fillRect(o->rect, panel);
+            return;
         }
         if (ce == CE_ScrollBarSlider) {
             const QRect r = o->rect.adjusted(1,1,-1,-1);

@@ -3,6 +3,7 @@ import org.kde.kirigami as Kirigami
 
 Card {
     id: clock
+    candyAccent: "#a73066"
     title: "Clock & calendar"; icon: "calendar"; tall: true
     contextText: Qt.formatDateTime(now, "ttt") ? "UTC" + Qt.formatDateTime(now, "ttt").replace("-", "−") : ""
     activeFocusOnTab: true

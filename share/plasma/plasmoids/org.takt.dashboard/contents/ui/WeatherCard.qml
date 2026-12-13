@@ -2,6 +2,7 @@ import QtQuick
 
 Card {
     id: weather
+    candyAccent: "#a34f23"
     title: "Weather"; icon: "sun"
     contextText: report?.place || ""
     signal configureRequested()

@@ -3,6 +3,7 @@ import org.kde.ksysguard.sensors as Sensors
 
 Card {
     id: system
+    candyAccent: "#236e9a"
     title: "System monitor"; icon: "monitor"; tall: true
     contextText: "Last 60 s    ·    0–100%"
     property var sample

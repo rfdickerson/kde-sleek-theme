@@ -3,6 +3,7 @@
 <style id="current-color-scheme" type="text/css">
 .ColorScheme-Highlight { color: #d52418; }
 </style>
+<linearGradient id="fill-shade" x2="0" y2="1"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
 </defs>
 <rect x="76" y="0" width="18" height="18" fill="#ff00cc" id="hint-handle-size"/>
 <rect id="groove-topleft" x="0" y="19" width="1" height="1" fill="#dededb"/>
@@ -21,12 +22,12 @@
 <rect id="groove-highlight-topleft" x="0" y="51" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
 <rect id="groove-highlight-top" x="1" y="51" width="12" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
 <rect id="groove-highlight-topright" x="13" y="51" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
-<rect id="groove-highlight-left" x="0" y="52" width="1" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
-<rect id="groove-highlight-center" x="1" y="52" width="12" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
-<rect id="groove-highlight-right" x="13" y="52" width="1" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
-<rect id="groove-highlight-bottomleft" x="0" y="64" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
-<rect id="groove-highlight-bottom" x="1" y="64" width="12" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
-<rect id="groove-highlight-bottomright" x="13" y="64" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
+<g id="groove-highlight-left"><rect x="0" y="52" width="1" height="12" class="ColorScheme-Highlight" fill="currentColor"/><rect x="0" y="52" width="1" height="12" fill="url(#fill-shade)"/></g>
+<g id="groove-highlight-center"><rect x="1" y="52" width="12" height="12" class="ColorScheme-Highlight" fill="currentColor"/><rect x="1" y="52" width="12" height="12" fill="url(#fill-shade)"/></g>
+<g id="groove-highlight-right"><rect x="13" y="52" width="1" height="12" class="ColorScheme-Highlight" fill="currentColor"/><rect x="13" y="52" width="1" height="12" fill="url(#fill-shade)"/></g>
+<g id="groove-highlight-bottomleft"><rect x="0" y="64" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/><rect x="0" y="64" width="1" height="1" fill="#000" fill-opacity=".12"/></g>
+<g id="groove-highlight-bottom"><rect x="1" y="64" width="12" height="1" class="ColorScheme-Highlight" fill="currentColor"/><rect x="1" y="64" width="12" height="1" fill="#000" fill-opacity=".12"/></g>
+<g id="groove-highlight-bottomright"><rect x="13" y="64" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/><rect x="13" y="64" width="1" height="1" fill="#000" fill-opacity=".12"/></g>
 <rect x="76" y="69" width="3" height="2" fill="#ff00cc" id="groove-highlight-hint-left-margin"/>
 <rect x="76" y="72" width="3" height="2" fill="#ff00cc" id="groove-highlight-hint-right-margin"/>
 <rect x="76" y="75" width="2" height="3" fill="#ff00cc" id="groove-highlight-hint-top-margin"/>

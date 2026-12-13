@@ -5,6 +5,7 @@ import org.kde.plasma.private.batterymonitor as Power
 
 Card {
     id: power
+    candyAccent: "#287953"
     title: "Battery & power"; icon: "power"
     contextText: sample?.source || (battery.pluggedIn || !present ? "External power" : "On battery")
     property var sample
@@ -35,7 +36,7 @@ Card {
             visible: power.present
             anchors.verticalCenter: parent.verticalCenter
             width: 112; height: 44; border.color: power.ink; border.width: 2; color: "#ffffff"
-            Meter { anchors.fill: parent; anchors.margins: 5; smoothChanges: power.motion; fraction: power.present ? power.percent/100 : 0 }
+            Meter { fillAccent: power.candyAccent; anchors.fill: parent; anchors.margins: 5; smoothChanges: power.motion; fraction: power.present ? power.percent/100 : 0 }
         }
         Label {
             x: power.present ? 136 : 0; height: parent.height; width: power.present ? 116 : 256; centered: power.present; size: 40

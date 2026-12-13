@@ -102,7 +102,7 @@ class Sheet:
         self.parts.append(rect(76, self.y, w, h, '#ff00cc', f'id="{name}"'))
         self.y += h + 1
 
-    def frame(self, prefix, fill, edge=None, margin=None, weight=1):
+    def frame(self, prefix, fill, edge=None, margin=None, weight=1, shade_fill=False):
         """Flat square nine-slice frame. Padding is independent of stroke width."""
         pre = prefix + '-' if prefix else ''
         size = 12
@@ -112,8 +112,15 @@ class Sheet:
                 x, y = [0, weight, weight+size][col], [0, weight, weight+size][row]
                 w, h = (weight if u else size), (weight if v else size)
                 color = edge if edge and (u or v) else fill
-                self.parts.append(f'<rect id="{name}" x="{x}" y="{self.y+y}" '
-                                  f'width="{w}" height="{h}" {paint(color)}/>')
+                geometry = f'x="{x}" y="{self.y+y}" width="{w}" height="{h}"'
+                if shade_fill and row:
+                    # Share the gradient across each row of the nine-slice frame.
+                    # Solid matching endpoints keep the joins invisible.
+                    shade = 'fill="url(#fill-shade)"' if row == 1 else 'fill="#000" fill-opacity=".12"'
+                    self.parts.append(f'<g id="{name}"><rect {geometry} {paint(color)}/>'
+                                      f'<rect {geometry} {shade}/></g>')
+                else:
+                    self.parts.append(f'<rect id="{name}" {geometry} {paint(color)}/>')
         self.y += size + 2 * weight + 4
         if margin is not None:
             # KSvg reads horizontal and vertical padding from separate hints.
@@ -139,6 +146,11 @@ class Sheet:
         css = ''.join(f'.ColorScheme-{role} {{ color: #{value}; }}\n'
                       for role, value in roles.items() if f'ColorScheme-{role}"' in body)
         defs = f'<style id="current-color-scheme" type="text/css">\n{css}</style>\n' if css else ''
+        if 'url(#fill-shade)' in body:
+            defs += ('<linearGradient id="fill-shade" x2="0" y2="1">'
+                     '<stop stop-color="#000" stop-opacity="0"/>'
+                     '<stop offset="1" stop-color="#000" stop-opacity=".12"/>'
+                     '</linearGradient>\n')
         path.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="128" height="{self.y+2}">\n'
                         '<defs>\n' + defs + '</defs>\n' + body + '\n</svg>\n')
 
@@ -179,7 +191,7 @@ def controls():
     s.hint('hint-tile-center')
     s.hint('hint-bar-size', 6, 6)
     s.frame('bar-inactive', track, margin=1)
-    s.frame('bar-active', 'Highlight', margin=1)
+    s.frame('bar-active', 'Highlight', margin=1, shade_fill=True)
     s.save('widgets/bar_meter_horizontal')
     s.save('widgets/bar_meter_vertical')
 
@@ -233,7 +245,7 @@ def controls():
     s = Sheet()
     s.hint('hint-handle-size', 18, 18)
     s.frame('groove', track, margin=3)
-    s.frame('groove-highlight', 'Highlight', margin=3)
+    s.frame('groove-highlight', 'Highlight', margin=3, shade_fill=True)
     for axis in ('horizontal', 'vertical'):
         for kind, color, border in [('handle', '161616', '161616'), ('hover', '-', ring),
                                     ('focus', '-', ring), ('shadow', '-', '-')]:

@@ -36,9 +36,12 @@ TestCase {
         compare(card.Kirigami.Theme.backgroundColor, "#ffffff")
         for (const [index, item] of cards(board).entries()) compare(item.section, index + 1)
         const image = grabImage(testRoot)
-        // The header and body share a flat white surface, even on a dark desktop.
-        verify(pixelAt(image, card, 280, 28).hslLightness > .85)
+        // Candy accents are confined to the details and progress fills.
+        compare(pixelAt(image, card, 280, 28), "#ffffff")
+        compare(pixelAt(image, card, 316, 280), "#ffffff")
+        compare(new Set(cards(board).map(item => String(item.candyAccent))).size, 6)
         compare(pixelAt(image, card, 280, 55), card.ink)
+        verify(!Qt.colorEqual(pixelAt(image, card, 32, 55), card.ink))
         // Clear of the dates and events.
         verify(pixelAt(image, card, 316, 180).hslLightness > .85)
         for (const control of [meter, progress]) {
@@ -53,12 +56,16 @@ TestCase {
         const image = grabImage(testRoot)
         for (const control of [meter, progress]) {
             const y = control.height / 2
-            // Check the actual fill, including at fractional display scale.
-            let found = false
-            for (let x = Math.floor(control.width / 8); x < control.width * .4; ++x)
-                found = found || Qt.colorEqual(pixelAt(image, control, x, y), expected)
-            verify(found, control + " should use " + expected + " for progress")
-            verify(!Qt.colorEqual(pixelAt(image, control, control.width * .75, y), expected))
+            const sampleX = control.width * .25
+            const middle = pixelAt(image, control, sampleX, y)
+            // Each channel is shaded toward black without changing the accent hue.
+            function near(channel, accentChannel) {
+                return channel <= accentChannel + .02 && channel >= accentChannel * .86 - .02
+            }
+            verify(near(middle.r, expected.r) && near(middle.g, expected.g) && near(middle.b, expected.b))
+            verify(pixelAt(image, control, sampleX, y - 1).hslLightness >
+                   pixelAt(image, control, sampleX, y + 1).hslLightness)
+            verify(!Qt.colorEqual(pixelAt(image, control, control.width * .75, y), middle))
         }
     }
     function test_plex() {

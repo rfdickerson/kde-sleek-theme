@@ -16,6 +16,7 @@ Item {
     property string icon
     property string contextText
     property int section: 0
+    property color candyAccent: accent
     property bool inViewport: true
     // Plasma reports a 1 ms long duration at its Instant setting.
     readonly property bool motion: inViewport && visible && !!Window.window
@@ -34,12 +35,12 @@ Item {
     // In a standalone widget use the Carbon symbol in place of the board index.
     Glyph {
         visible: !card.section; x: card.margin; y: 18
-        width: 24; kind: card.icon; ink: card.ink
+        width: 24; kind: card.icon; ink: card.candyAccent
     }
     Label {
         visible: !!card.section; x: card.margin; y: 12; height: 36
         text: String(card.section).padStart(2, "0"); size: 21; strong: true
-        color: card.accent.hslLightness > .55 ? Qt.darker(card.accent, 1.55) : card.accent
+        color: card.candyAccent
     }
     Label {
         x: card.margin + 40; y: 12; height: 36; width: 248
@@ -51,4 +52,12 @@ Item {
         text: card.contextText; size: 13
     }
     Rectangle { x: card.margin; y: 54; width: card.span; height: 2; color: card.ink }
+    Rectangle {
+        x: card.margin; y: 54; width: 40; height: 2
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0; color: Qt.lighter(card.candyAccent, 1.3) }
+            GradientStop { position: 1; color: card.candyAccent }
+        }
+    }
 }

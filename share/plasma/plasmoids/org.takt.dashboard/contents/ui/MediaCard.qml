@@ -4,6 +4,7 @@ import org.kde.plasma.private.mpris as Mpris
 
 Card {
     id: media
+    candyAccent: "#7748ad"
     title: "Media player"; icon: "music"
     contextText: player?.track ? player.identity || "" : ""
     property var sample
@@ -149,6 +150,7 @@ Card {
             numeric: true; text: media.time(media.elapsed)
         }
         Meter {
+            fillAccent: media.candyAccent
             anchors.left: positionText.right; anchors.right: durationText.left
             anchors.leftMargin: 12; anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter

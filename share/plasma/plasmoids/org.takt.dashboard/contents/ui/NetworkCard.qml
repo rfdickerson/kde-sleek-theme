@@ -5,6 +5,7 @@ import org.kde.ksysguard.sensors as Sensors
 
 Card {
     id: network
+    candyAccent: "#495caa"
     title: "Network"; icon: "wifi"
     contextText: wifi ? "Wi-Fi" : wired ? "Ethernet" : ""
     property var sample

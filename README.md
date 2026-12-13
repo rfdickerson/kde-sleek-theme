@@ -1,6 +1,6 @@
 # Takt for KDE Plasma 6
 
-Takt is a light, Swiss-inspired theme for Plasma 6. Bold IBM Plex headings, fine rules and a 24px grid organize the six sections of **Takt Dashboard**. The full dashboard numbers the sections from 01 to 06. Standalone widgets use [IBM Carbon](https://www.carbondesignsystem.com/) icons in the same space.
+Takt is a light, Swiss-inspired theme for Plasma 6. Bold IBM Plex headings, fine rules and a 24px grid organize the six sections of **Takt Dashboard**. The full dashboard numbers the sections from 01 to 06, with candy-colored numbers, short rules and progress fills on white cards. Standalone widgets use [IBM Carbon](https://www.carbondesignsystem.com/) icons in the same space.
 
 ![Dashboard rendered in Qt with sample data](preview.png)
 
@@ -37,7 +37,7 @@ The installer adds five light schemes under **System Settings → Colors & Theme
 | Scheme | Accent |
 | --- | --- |
 | **Takt** | Swiss red `#D52418` |
-| **Takt Plum** | Deep plum `#70435F`, matching the window frame and Konsole profile |
+| **Takt Plum** | Deep plum `#70435F`, matching the folder icons and Konsole profile |
 | **Takt Rose** | Magenta rose `#AF1D66` |
 | **Takt Blue** | Cobalt blue `#1856BD` |
 | **Takt Graphite** | Neutral charcoal `#393939` |
@@ -46,9 +46,12 @@ The installer adds five light schemes under **System Settings → Colors & Theme
 
 ![Active and inactive Takt windows in KDE’s decoration preview](windows.png)
 
-The Takt window decoration uses KWin’s Aurorae QML engine. It follows your configured title bar button order and border size. Active windows have an edge-to-edge plum title bar with a subtle vertical gradient, white text and a stripe in the KDE highlight color. Inactive windows use light gray with muted text. The flat window controls span the title bar height. Hovering over Close turns its background red. Dolphin’s folder icon switches from pale pink to plum when the window loses focus.
+The Takt window decoration uses KWin’s Aurorae QML engine. It follows your configured title bar button order and border size. Active windows have an edge-to-edge title bar tinted with the KDE accent, a subtle vertical gradient and white text. Bright accents are darkened for readable controls, and the stripe retains the original highlight color. The Normal border setting gives restored windows 9 logical pixels on the sides and bottom. The outer edge runs continuously past the title bar stripe, and the drop shadow sits outside the frame. Maximized windows suppress the shadow. Inactive windows use light gray with muted text. The flat window controls span the title bar height. Hovering over Close turns its background red. Dolphin’s folder icon switches from pale pink to plum when the window loses focus.
 
 Select **Takt** under **Colors** for light application toolbars. Applications that draw their own title bars or use their own palettes may keep their own styling.
+
+- **Chrome** can use Takt’s outer frame. In Chrome’s **Appearance** settings, enable **Use system title bar and borders** and check a restored window. Chrome still draws its tabs and toolbar.
+- **Electron apps** can pick up Takt when KWin draws the outer frame. If the app draws controls inside its own window, adding a KWin frame can leave both sets of controls visible.
 
 ## Dolphin
 
@@ -68,9 +71,22 @@ The dashboard uses 21px section headings and 13px labels. The clock, temperature
 
 ![Plasma controls rendered with the Takt style](controls.png)
 
+## Try the Takt application style
+
+Use **Breeze** under **System Settings → Colors & Themes → Application Style** for everyday use. To try Takt’s Qt Widgets style in a separate Kate or Konsole process, run one of these commands from the unpacked folder.
+
+```sh
+bash style/preview-app.sh kate
+bash style/preview-app.sh konsole
+```
+
+The launcher builds the plugin in a temporary directory and uses it for that process. It requires the same Qt 6 build tools as the optional Dolphin profile. Takt styles the application chrome, including menus, toolbars and tabs. Kate’s editor colors and Konsole’s terminal palette come from their own settings. Select **Takt Plum** in Konsole for matching terminal colors.
+
 ## Motion
 
 [Watch an eight-second dashboard preview](specimens/dashboard-motion.mp4) with sample readings and a pink accent.
+
+The dashboard uses white cards with candy-colored section markers, short gradient rules, and battery and media fills. Charts follow the KDE accent.
 
 The clock crossfades at each minute and the calendar slides between months. System charts scroll between samples. The current weather icon moves while the forecast stays still. Cover art fades in once loaded, and playback progress moves between player updates. Charge levels ease into place. The signal indicator responds to strength changes and transfer arrows move when active rates change.
 
@@ -102,6 +118,10 @@ To remove, switch to another theme, remove the dashboard from the desktop and ru
 The adapted icons come from [@carbon/icons 11.93.0](https://registry.npmjs.org/@carbon/icons/-/icons-11.93.0.tgz) under the Apache 2.0 license. The icon theme and dashboard each include the license and attribution. Run `python3 tools/carbon.py /path/to/icons-11.93.0.tgz` to regenerate the palette-aware SVGs. The script checks the pinned SHA-512 digest before parsing the archive. Installation uses the included assets offline.
 
 [Compare blue, orange, pink and dark gray accents](specimens/takt-accents.png) or [view the dashboard at 145% with KDE’s pink highlight](specimens/dashboard-pink-145.png).
+
+## Support Takt
+
+If you enjoy using Takt, you can [buy me a coffee](https://buymeacoffee.com/rfdickerson).
 
 ## Development
 

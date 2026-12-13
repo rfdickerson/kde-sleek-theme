@@ -3,8 +3,8 @@
     "KPlugin": {
         "Id": "org.takt.kwin",
         "Name": "Takt",
-        "Description": "Plum title bars with flat window controls and a system accent stripe",
-        "Version": "1.5.3",
+        "Description": "Accent-tinted title bars with flat window controls and a system accent stripe",
+        "Version": "1.5.7",
         "License": "MIT"
     }
 }
