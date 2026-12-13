@@ -26,7 +26,7 @@ def generate():
 Name=Takt
 Comment=Plum folders and IBM Carbon actions
 Inherits=breeze
-Directories=small,actions,places
+Directories=small,actions,status,places
 FollowsColorScheme=true
 
 [actions]
@@ -35,6 +35,13 @@ Type=Scalable
 Size=16
 MinSize=12
 MaxSize=32
+
+[status]
+Context=Status
+Type=Scalable
+Size=22
+MinSize=12
+MaxSize=64
 
 [small]
 Context=Places

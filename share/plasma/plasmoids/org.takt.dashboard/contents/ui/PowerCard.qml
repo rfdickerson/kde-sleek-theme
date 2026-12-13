@@ -104,7 +104,7 @@ Card {
                 text: power.pretty(modelData)
                 highlighted: profilesMenu.highlightedIndex === index
                 contentItem: Label {
-                    text: profileRow.text
+                    font.family: "IBM Plex Sans Condensed"; text: profileRow.text
                     strong: profilesMenu.currentIndex === profileRow.index
                 }
                 background: Rectangle {
@@ -116,7 +116,7 @@ Card {
                     }
                 }
             }
-            contentItem: Label { text: power.pretty(profilesMenu.currentText); color: power.ink; strong: true; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11 }
+            contentItem: Label { font.family: "IBM Plex Sans Condensed"; text: power.pretty(profilesMenu.currentText); color: power.ink; strong: true; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11 }
         }
     }
 

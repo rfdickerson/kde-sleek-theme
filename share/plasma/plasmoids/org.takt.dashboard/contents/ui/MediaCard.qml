@@ -134,9 +134,9 @@ Card {
     readonly property int columnX: cover.x + cover.width + 24
     readonly property int columnWidth: width - margin - columnX
     readonly property int textWidth: columnWidth - 56
-    Label { x: media.columnX; y: 64; height: 30; width: media.textWidth; text: media.player?.track || media.player?.identity || "Nothing playing"; size: 21; strong: true }
+    Label { x: media.columnX; y: 64; height: 30; width: media.textWidth; font.family: "IBM Plex Serif"; font.letterSpacing: 0; text: media.player?.track || media.player?.identity || "Nothing playing"; size: 21; strong: true }
     Label { x: media.columnX; y: 96; height: 22; width: media.textWidth; text: media.player?.artist || (media.player ? "" : "Start a media player"); size: 14 }
-    Label { x: media.columnX; y: 120; height: 20; width: media.textWidth; text: media.player?.album || ""; color: media.secondary; size: 13 }
+    Label { x: media.columnX; y: 120; height: 20; width: media.textWidth; font.family: "IBM Plex Serif"; font.italic: true; text: media.player?.album || ""; color: media.secondary; size: 13 }
     Key {
         x: media.width-media.margin-width; y: 84; width: 44; height: 36; glyph: "list"; description: "Show player"
         enabled: !!media.player?.canRaise

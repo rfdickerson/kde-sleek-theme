@@ -37,6 +37,21 @@ PLACES = {
     "drive-harddisk-encrypted": "locked", "drive-removable-media": "storage-pool",
     "drive-removable-media-usb": "storage-pool", "user-trash-full": "trash-can",
 }
+STATUS = {
+    "audio-volume-muted": "volume--mute",
+    "audio-volume-low": "volume--down",
+    "audio-volume-medium": "volume--down",
+    "audio-volume-high": "volume--up",
+    "network-bluetooth": "bluetooth",
+    "network-bluetooth-activated": "bluetooth",
+    "network-bluetooth-inactive": "bluetooth--off",
+    "notification-active": "notification--new",
+    "notification-inactive": "notification",
+    "notification-empty": "notification",
+    "notification-disabled": "notification--off",
+    "notifications-disabled": "notification--off",
+    "notifications": "notification",
+}
 GLYPHS = {
     "calendar": "calendar", "monitor": "activity", "sun": "sun", "power": "battery--half",
     "wifi": "wifi", "music": "music", "lock": "locked", "wired": "network-interface",
@@ -47,7 +62,7 @@ GLYPHS = {
 }
 
 
-def export(archive, name, size):
+def export(archive, name, size, file):
     source = archive.extractfile(f"package/es/{name}/{size}.js").read().decode()
     icon = json.JSONDecoder(strict=False).raw_decode(source[source.index("= {")+2:])[0]
     attrs = {key: str(value) for key, value in icon["attrs"].items()}
@@ -59,6 +74,12 @@ def export(archive, name, size):
     for part in icon["content"]:
         assert part["elem"] in {"path", "circle", "rect", "polygon"} and "content" not in part
         ET.SubElement(group, part["elem"], {k: str(v) for k, v in part["attrs"].items()})
+    if file == "audio-volume-low":
+        # The first path in the pinned volume-down glyph is the sound wave.
+        group.remove(group[0])
+    if file == "network-bluetooth-activated":
+        for x in (4, 28):
+            ET.SubElement(group, "circle", cx=str(x), cy="16", r="2")
     return ET.tostring(root, encoding="unicode") + "\n"
 
 
@@ -67,10 +88,10 @@ def generate(path):
         raise SystemExit(f"Expected the unmodified archive from {ARCHIVE}")
     with tarfile.open(path) as archive:
         for directory, icons, size in [(THEME/"actions", ACTIONS, 16), (THEME/"small", PLACES, 20),
-                                       (WIDGET/"carbon", GLYPHS, 20)]:
+                                       (THEME/"status", STATUS, 20), (WIDGET/"carbon", GLYPHS, 20)]:
             directory.mkdir(parents=True, exist_ok=True)
             for file, name in icons.items():
-                svg = export(archive, name, size)
+                svg = export(archive, name, size, file)
                 (directory / (file + ".svg")).write_text(svg)
                 if directory.parent == THEME:
                     (directory / (file + "-symbolic.svg")).write_text(svg)

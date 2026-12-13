@@ -79,7 +79,7 @@ Card {
     Key { x: clock.margin + clock.calendarWidth - width; y: 136; width: 40; height: 26; glyph: "right"; iconSize: 16; description: "Next month"; onClicked: clock.move(1) }
     Label {
         x: clock.margin + clock.cellWidth; y: 136; height: 26; width: clock.calendarWidth - 2*clock.cellWidth
-        centered: true; size: 14; text: Qt.formatDate(clock.picked,"MMMM yyyy"); strong: true
+        font.family: "IBM Plex Sans Condensed"; centered: true; size: 14; text: Qt.formatDate(clock.picked,"MMMM yyyy"); strong: true
         TapHandler { onTapped: clock.goToday() }
         HoverHandler { cursorShape: Qt.PointingHandCursor }
     }

@@ -44,7 +44,7 @@ QQC.AbstractButton {
         Label {
             anchors.centerIn: parent
             visible: key.glyph === ""
-            text: key.text; size: 13; strong: true
+            font.family: "IBM Plex Sans Condensed"; text: key.text; size: 13; strong: true
             width: key.width - 12; centered: true
         }
     }

@@ -29,7 +29,7 @@ The global theme selects the Plasma style, color scheme, Takt icons, fonts and K
 
 ## Recommended KDE settings
 
-Install **IBM Plex Sans** and **IBM Plex Mono** before applying the global theme. On Fedora, install `ibm-plex-sans-fonts` and `ibm-plex-mono-fonts`. The fonts are available from [IBM Plex](https://github.com/IBM/plex).
+Install **IBM Plex Sans** and **IBM Plex Mono** before applying the global theme. On Fedora, install `ibm-plex-sans-fonts` and `ibm-plex-mono-fonts`. For the dashboard, add `ibm-plex-serif-fonts`. The Sans package includes Condensed. The fonts are available from [IBM Plex](https://github.com/IBM/plex).
 
 | KDE setting | Recommended setup |
 | --- | --- |
@@ -77,7 +77,7 @@ The launcher scopes the native style and stylesheet to Dolphin. Plain `dolphin` 
 
 The profile preserves existing custom launchers and toolbars by stopping if it finds one. To undo this profile before removing Takt, run `python3 dolphin/apply.py --restore`. This restores the saved Dolphin preferences if they still match the profile and leaves your KDE color and button choices alone.
 
-The dashboard uses 21px section headings and 13px labels. The clock, temperature and percentages use bold Plex Sans. Plex Mono aligns chart labels, sensor details and media times.
+The dashboard uses 21px section headings and 13px labels. The clock, temperature and percentages use bold Plex Sans. Plex Mono aligns chart labels, sensor details and media times. IBM Plex Sans Condensed keeps calendar and power controls compact. The media card pairs a bold IBM Plex Serif track title with an italic album name.
 
 ![Plasma controls rendered with the Takt style](controls.png)
 
@@ -124,6 +124,10 @@ Tested on Fedora with Plasma 6.8.4 and Qt 6.12.1. The dashboard uses KDE System 
 To remove, switch to another theme, remove the dashboard from the desktop and run `bash install.sh --remove` from the same folder. The installer checks for changed files before copying or removing anything. Widget preferences are managed by Plasma.
 
 ## Carbon assets
+
+Takt includes Carbon tray icons for volume, mute, Bluetooth, notifications and Do Not Disturb.
+
+![Tray icon states at 145% scale](specimens/takt-tray.png)
 
 The adapted icons come from [@carbon/icons 11.93.0](https://registry.npmjs.org/@carbon/icons/-/icons-11.93.0.tgz) under the Apache 2.0 license. The icon theme and dashboard each include the license and attribution. Run `python3 tools/carbon.py /path/to/icons-11.93.0.tgz` to regenerate the palette-aware SVGs. The script checks the pinned SHA-512 digest before parsing the archive. Installation uses the included assets offline.
 
