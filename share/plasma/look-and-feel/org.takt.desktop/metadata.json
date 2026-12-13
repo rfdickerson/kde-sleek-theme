@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Id": "org.takt.desktop",
+        "Name": "Takt",
+        "Description": "Swiss-inspired light theme with IBM Plex and a red accent",
+        "Version": "1.5.0",
+        "License": "MIT"
+    },
+    "KPackageStructure": "Plasma/LookAndFeel"
+}

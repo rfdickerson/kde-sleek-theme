@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="40">
+<defs>
+<style id="current-color-scheme" type="text/css">
+.ColorScheme-Highlight { color: #d52418; }
+.ColorScheme-HighlightedText { color: #ffffff; }
+</style>
+</defs>
+<g id="checkbox"><rect width="16" height="16" class="ColorScheme-Highlight" fill="currentColor"/><path d="M3 8L7 12L13 4" class="ColorScheme-HighlightedText" stroke="currentColor" stroke-width="2" fill="none"/></g>
+<circle id="radiobutton" cx="8" cy="28" r="5" class="ColorScheme-Highlight" fill="currentColor"/>
+</svg>

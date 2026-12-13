@@ -1,0 +1,85 @@
+"""Export IBM Carbon icons from the pinned npm archive, without running package code."""
+import base64
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tarfile
+from xml.etree import ElementTree as ET
+
+SHARE = Path(__file__).resolve().parents[1] / "share"
+THEME = SHARE / "icons/Takt"
+WIDGET = SHARE / "plasma/plasmoids/org.takt.dashboard/contents/images"
+ARCHIVE = "https://registry.npmjs.org/@carbon/icons/-/icons-11.93.0.tgz"
+DIGEST = "4bHefe+RadNACGH3cZuW6e8p6jOEHLV3K1SYn2LfJXXhwI9fHCQKB8n7jN/N9tFXeBier/3xU+ZQi45Ua04Oag=="
+ACTIONS = {
+    "go-previous": "arrow--left", "go-next": "arrow--right", "go-up": "arrow--up",
+    "go-down": "arrow--down", "go-home": "home", "edit-find": "search", "search": "search",
+    "application-menu": "menu", "view-refresh": "renew", "view-filter": "filter",
+    "view-list-icons": "grid", "view-list-details": "list--bulleted", "view-split-left-right": "split-screen",
+    "folder-new": "folder--add", "document-open": "folder--open", "document-save": "save",
+    "edit-copy": "copy", "edit-cut": "cut", "edit-paste": "paste", "edit-rename": "edit",
+    "edit-delete": "trash-can", "user-trash": "trash-can", "edit-undo": "undo", "edit-redo": "redo",
+    "configure": "settings", "window-close": "close", "tab-close": "close", "list-add": "add",
+    "arrow-right": "chevron--right", "arrow-left": "chevron--left",
+    "arrow-down": "chevron--down", "arrow-up": "chevron--up",
+}
+PLACES = {
+    "user-home": "home", "user-desktop": "screen", "desktop": "screen", "folder-desktop": "screen",
+    "folder": "folder", "inode-directory": "folder", "folder-documents": "document",
+    "folder-download": "download", "folder-downloads": "download", "folder-music": "music",
+    "folder-sound": "music", "folder-image": "image", "folder-pictures": "image", "folder-video": "video",
+    "folder-videos": "video", "folder-public": "folder--shared", "folder-publicshare": "folder--shared",
+    "folder-templates": "document--multiple-01", "network-workgroup": "network--3",
+    "network-server": "bare-metal-server", "folder-network": "network--3", "folder-remote": "network--3",
+    "document-open-recent": "recently-viewed", "folder-recent": "time", "folder-favorites": "star",
+    "drive-harddisk": "block-storage", "drive-harddisk-root": "block-storage",
+    "drive-harddisk-encrypted": "locked", "drive-removable-media": "storage-pool",
+    "drive-removable-media-usb": "storage-pool", "user-trash-full": "trash-can",
+}
+GLYPHS = {
+    "calendar": "calendar", "monitor": "activity", "sun": "sun", "power": "battery--half",
+    "wifi": "wifi", "music": "music", "lock": "locked", "wired": "network-interface",
+    "list": "list", "shuffle": "shuffle", "repeat": "repeat", "play": "play--filled",
+    "pause": "pause", "next": "skip--forward--filled", "previous": "skip--back--filled",
+    "left": "chevron--left", "right": "chevron--right", "upload": "arrow--up", "download": "arrow--down",
+    "warning": "warning--alt", "error": "error", "check": "checkmark--filled",
+}
+
+
+def export(archive, name, size):
+    source = archive.extractfile(f"package/es/{name}/{size}.js").read().decode()
+    icon = json.JSONDecoder(strict=False).raw_decode(source[source.index("= {")+2:])[0]
+    attrs = {key: str(value) for key, value in icon["attrs"].items()}
+    root = ET.Element("svg", attrs)
+    root.append(ET.Comment(f" IBM Carbon {name.replace('--', '-')}, Copyright IBM Corp. 2016, 2023. Apache-2.0. Adapted for KDE. "))
+    style = ET.SubElement(root, "style", id="current-color-scheme", type="text/css")
+    style.text = ".ColorScheme-Text { color: #161616; }"
+    group = ET.SubElement(root, "g", {"class": "ColorScheme-Text", "fill": "currentColor"})
+    for part in icon["content"]:
+        assert part["elem"] in {"path", "circle", "rect", "polygon"} and "content" not in part
+        ET.SubElement(group, part["elem"], {k: str(v) for k, v in part["attrs"].items()})
+    return ET.tostring(root, encoding="unicode") + "\n"
+
+
+def generate(path):
+    if hashlib.sha512(path.read_bytes()).digest() != base64.b64decode(DIGEST):
+        raise SystemExit(f"Expected the unmodified archive from {ARCHIVE}")
+    with tarfile.open(path) as archive:
+        for directory, icons, size in [(THEME/"actions", ACTIONS, 16), (THEME/"small", PLACES, 20),
+                                       (WIDGET/"carbon", GLYPHS, 20)]:
+            directory.mkdir(parents=True, exist_ok=True)
+            for file, name in icons.items():
+                svg = export(archive, name, size)
+                (directory / (file + ".svg")).write_text(svg)
+                if directory.parent == THEME:
+                    (directory / (file + "-symbolic.svg")).write_text(svg)
+        for directory in (THEME, WIDGET/"carbon"):
+            (directory/"LICENSE-Carbon.txt").write_bytes(archive.extractfile("package/LICENSE").read())
+            (directory/"NOTICE-Carbon.txt").write_text(
+                f"IBM Carbon icons, Copyright IBM Corp. 2016, 2023. Apache-2.0.\nSource: {ARCHIVE}\n"
+                "Takt converts the supplied SVG descriptions to static icons with KDE palette support and local names.\n")
+
+
+if __name__ == "__main__":
+    generate(Path(sys.argv[1]))

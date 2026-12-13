@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="86">
+<defs>
+</defs>
+<rect id="header-topleft" x="0" y="0" width="1" height="1" fill="#f3f3f1"/>
+<rect id="header-top" x="1" y="0" width="12" height="1" fill="#f3f3f1"/>
+<rect id="header-topright" x="13" y="0" width="1" height="1" fill="#f3f3f1"/>
+<rect id="header-left" x="0" y="1" width="1" height="12" fill="#f3f3f1"/>
+<rect id="header-center" x="1" y="1" width="12" height="12" fill="#f3f3f1"/>
+<rect id="header-right" x="13" y="1" width="1" height="12" fill="#f3f3f1"/>
+<rect id="header-bottomleft" x="0" y="13" width="1" height="1" fill="#f3f3f1"/>
+<rect id="header-bottom" x="1" y="13" width="12" height="1" fill="#f3f3f1"/>
+<rect id="header-bottomright" x="13" y="13" width="1" height="1" fill="#f3f3f1"/>
+<rect x="76" y="18" width="12" height="2" fill="#ff00cc" id="header-hint-left-margin"/>
+<rect x="76" y="21" width="12" height="2" fill="#ff00cc" id="header-hint-right-margin"/>
+<rect x="76" y="24" width="2" height="8" fill="#ff00cc" id="header-hint-top-margin"/>
+<rect x="76" y="33" width="2" height="8" fill="#ff00cc" id="header-hint-bottom-margin"/>
+<rect id="footer-topleft" x="0" y="42" width="1" height="1" fill="#f3f3f1"/>
+<rect id="footer-top" x="1" y="42" width="12" height="1" fill="#f3f3f1"/>
+<rect id="footer-topright" x="13" y="42" width="1" height="1" fill="#f3f3f1"/>
+<rect id="footer-left" x="0" y="43" width="1" height="12" fill="#f3f3f1"/>
+<rect id="footer-center" x="1" y="43" width="12" height="12" fill="#f3f3f1"/>
+<rect id="footer-right" x="13" y="43" width="1" height="12" fill="#f3f3f1"/>
+<rect id="footer-bottomleft" x="0" y="55" width="1" height="1" fill="#f3f3f1"/>
+<rect id="footer-bottom" x="1" y="55" width="12" height="1" fill="#f3f3f1"/>
+<rect id="footer-bottomright" x="13" y="55" width="1" height="1" fill="#f3f3f1"/>
+<rect x="76" y="60" width="12" height="2" fill="#ff00cc" id="footer-hint-left-margin"/>
+<rect x="76" y="63" width="12" height="2" fill="#ff00cc" id="footer-hint-right-margin"/>
+<rect x="76" y="66" width="2" height="8" fill="#ff00cc" id="footer-hint-top-margin"/>
+<rect x="76" y="75" width="2" height="8" fill="#ff00cc" id="footer-hint-bottom-margin"/>
+</svg>

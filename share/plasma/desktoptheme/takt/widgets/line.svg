@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="22">
+<defs>
+</defs>
+<rect x="0" y="0" width="16" height="1" fill="#d2d2cf" id="horizontal-line"/>
+<rect x="0" y="4" width="1" height="16" fill="#d2d2cf" id="vertical-line"/>
+</svg>

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Scope Qt's extra plugin directory to this invocation.
+root=$(dirname "$0")
+export QT_PLUGIN_PATH="$root/qt6${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"
+exec dolphin -style Takt -stylesheet "$root/dolphin.qss" "$@"

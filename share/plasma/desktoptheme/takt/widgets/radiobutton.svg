@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="131">
+<defs>
+<style id="current-color-scheme" type="text/css">
+.ColorScheme-Highlight { color: #d52418; }
+</style>
+</defs>
+<rect x="76" y="0" width="18" height="18" fill="#ff00cc" id="hint-size"/>
+<g id="normal"><circle cx="10" cy="29" r="8" fill="#ffffff"/><circle cx="10" cy="29" r="8" fill="none" stroke="#858582"/></g>
+<g id="checked"><circle cx="10" cy="51" r="5" class="ColorScheme-Highlight" fill="currentColor"/><circle cx="10" cy="51" r="5" fill="none" class="ColorScheme-Highlight" stroke="currentColor"/></g>
+<g id="hover"><circle cx="10" cy="73" r="8" fill="none"/><circle cx="10" cy="73" r="8" fill="none" class="ColorScheme-Highlight" stroke="currentColor"/></g>
+<g id="shadow"><circle cx="10" cy="95" r="8" fill="none"/><circle cx="10" cy="95" r="8" fill="none" stroke="none"/></g>
+<g id="focus"><circle cx="10" cy="117" r="8" fill="none"/><circle cx="10" cy="117" r="8" fill="none" class="ColorScheme-Highlight" stroke="currentColor"/></g>
+</svg>

@@ -1,0 +1,105 @@
+# Takt for KDE Plasma 6
+
+Takt is a light, Swiss-inspired theme for Plasma 6. Bold IBM Plex headings, fine rules and a 24px grid organize the six sections of **Takt Dashboard**. The full dashboard numbers the sections from 01 to 06. Standalone widgets use [IBM Carbon](https://www.carbondesignsystem.com/) icons in the same space.
+
+![Dashboard rendered in Qt with sample data](preview.png)
+
+## Use it
+
+1. From the unpacked folder, run `bash install.sh` as your usual desktop user. The installer copies six packages into your XDG data directory, normally `~/.local/share`.
+2. Open **System Settings → Colors & Themes → Global Theme**. Choose **Takt** and apply the appearance settings. Or choose **Takt** separately in **Plasma Style** and **Colors**.
+3. Right-click the desktop, open **Add Widgets**, and drag **Takt Dashboard** onto your desktop. The widget also works with other Plasma styles.
+4. The dashboard requests 1248 × 952 logical pixels for the illustrated layout. If an existing widget looks small, resize it to that size. Plasma applies the display scale automatically. The 24-pixel gaps scale with the dashboard. Narrow and portrait widgets switch to one column. Short views scroll vertically so labels stay readable. For separate cards, add several copies and choose one card in each widget’s settings.
+
+**Takt is light-only.** Its panels and dashboard keep their light gray and white backgrounds with dark text even when apps use a dark color scheme. Choose your accent in **System Settings → Colors & Themes → Colors**. Progress bars, sliders, switches, selections and dashboard graphs follow that color. The default is Swiss red (`#D52418`). If you prefer the previous blue, choose `#0F62FE`.
+
+Takt uses new package IDs. If you used the theme under its previous name, the old packages and widget settings stay in place. Select Takt and add Takt Dashboard separately.
+
+The global theme selects the Plasma style, color scheme, Takt icons, fonts and KWin decoration. Breeze supplies icons outside the Carbon set. Use **Plasma Style** alone to keep your current fonts and window borders. Wallpaper and desktop layout stay yours. The preview uses a neutral gray background (`#E4E4E1`).
+
+## Windows and type
+
+![Active and inactive Takt windows in KDE’s decoration preview](windows.png)
+
+The Takt window decoration uses KWin’s Aurorae QML engine. It follows your configured title bar button order and border size. Active windows have an edge-to-edge plum title bar with a subtle vertical gradient with white text and a stripe in the KDE highlight color. Inactive windows use light gray with muted text. The flat window controls span the title bar height. Hovering over Close turns its background red. Dolphin’s folder icon switches from pale pink to plum when the window loses focus.
+
+Select **Takt** under **Colors** for light application toolbars. Applications that draw their own title bars or use their own palettes may keep their own styling.
+
+## Dolphin
+
+The optional Dolphin profile uses IBM Plex Sans, with 14px file and navigation labels and 12px group headings and status text at the default scale. The 48px toolbar has a white path field with a thin gray border. Large folder icons use a plum gradient with white pictograms. Places uses 16px monochrome icons, 32px rows and 48px rows for drives with capacity meters. The active location has a 4px accent stripe and semibold text. A neutral fill marks selected files and a square 2px outline marks keyboard focus.
+
+[Icon view](specimens/dolphin-icons.png), [Details view](specimens/dolphin-details.png) and [pink at 145% scale](specimens/dolphin-pink.png) show Dolphin in a test session. The default icon view uses 48px folders at a 96px vertical interval for single-line names. Saved zoom, font size, compact spacing, label wrapping and window width can change the grid. Dolphin controls the final status bar height, column widths and drive warnings. The Places panel remains resizable.
+
+The profile omits folder collages from the default thumbnail plugins and keeps file previews. An explicit plugin list takes precedence. To change this later, open Dolphin's preview settings and toggle the Folders entry.
+
+After installing the theme, run `python3 dolphin/apply.py` for a new profile or `python3 dolphin/apply.py --upgrade` for an existing Takt profile. The profile builds a user-local Qt 6 style plugin. It needs a C++17 compiler, pkg-config, Qt 6 Widgets development files, qtpaths6 and moc. Open Dolphin from the application launcher or run `~/.local/share/takt/takt-dolphin --new-window`. An existing window can keep its previous style until reopened.
+
+The launcher scopes the native style and stylesheet to Dolphin. Plain `dolphin` uses the desktop application style. Other Qt 6 Widgets applications can opt in individually. For example, run `QT_PLUGIN_PATH="$HOME/.local/share/takt/qt6${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}" kdialog -style Takt --msgbox "Takt"`. The plugin draws selection, header, tab, button, text field, progress and menu states and delegates other controls to Breeze or Fusion.
+
+For the pink variant, select **#E22686** in KDE’s **Colors** settings. KDE may lighten the selection color for readability. For a single folder button next to the caption, keep only the window menu on the left in **Window Decorations → Titlebar Buttons**.
+
+The profile preserves existing custom launchers and toolbars by stopping if it finds one. To undo this profile before removing Takt, run `python3 dolphin/apply.py --restore`. This restores the saved Dolphin preferences if they still match the profile and leaves your KDE color and button choices alone.
+
+Install **IBM Plex Sans** and **IBM Plex Mono** for the intended appearance. The fonts are available from [IBM Plex](https://github.com/IBM/plex) and are not bundled. On Fedora, the packages are `ibm-plex-sans-fonts` and `ibm-plex-mono-fonts`. Plex Sans uses 10pt for general text, menus and semibold window titles. The dashboard uses 21px section headings and 13px labels. The clock, temperature and percentages use bold Plex Sans. Plex Mono aligns chart labels, sensor details and media times.
+
+![Plasma controls rendered with the Takt style](controls.png)
+
+## Motion
+
+[Watch an eight-second dashboard preview](specimens/dashboard-motion.mp4) with sample readings and a pink accent.
+
+The clock crossfades at each minute and the calendar slides between months. System charts scroll between samples. The current weather icon moves while the forecast stays still. Cover art fades in once loaded, and playback progress moves between player updates. Charge levels ease into place. The signal indicator responds to strength changes and transfer arrows move when active rates change.
+
+Transitions follow Plasma’s animation speed. Choose **Instant** to disable motion while keeping live readings. Continuous animations pause when their cards scroll out of view.
+
+## Card behavior
+
+- **Clock** uses local time. Click a date to see its agenda, use the arrows to move between months, and click the month name to return to today. With the calendar focused, use the arrow keys to move by day or week and Home to return to today. In settings, enter local events one per line, for example `2027-01-28 11:00-11:30 Standup`. The widget stores entries in its configuration. It does not sync external calendars.
+- **System monitor** samples KDE System Monitor every two seconds for CPU, memory and GPU plots. The three charts share a 0–100% scale and show the last 60 seconds. Hover over a reading for its time and value. Gaps indicate missing samples. Available sensors depend on your hardware and drivers.
+- **Weather** stays offline until you enter a city or postal code. The card sends the query to [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) and uses the first result’s coordinates for the [forecast](https://open-meteo.com/en/docs). It refreshes every 30 minutes while loaded. Clear the field to disable it. Weather data by [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Temperatures are rounded to whole degrees Celsius.
+- **Media** uses Plasma’s MPRIS player. Available actions depend on the current player. Click the progress bar to seek if supported. When no cover is available, the widget draws a geometric print in black and the current accent color.
+- **Power** shows the internal battery, remaining time where available and the active power profile. When discharging, the widget shows a low battery warning at 20% and a critical warning at 5%. The live graph records up to one hour of charge percentage while loaded. The preview shows an example charge history.
+- **Network** shows NetworkManager connection state, Wi-Fi strength, aggregate transfer rates and VPN and Ethernet indicators. The live signal value is a percentage.
+
+The screenshot uses example data from `tools/Preview.qml`. No example accounts, locations, appointments or media are loaded by the installed widget.
+
+## Compatibility and removal
+
+Tested on Fedora with Plasma 6.8.4 and Qt 6.12.1. The dashboard uses KDE System Monitor, Plasma NetworkManager, and private Plasma battery, power-profile and MPRIS QML modules. Distribution packaging and private interfaces can vary across Plasma versions. The Plasma style works independently.
+
+To remove, switch to another theme, remove the dashboard from the desktop and run `bash install.sh --remove` from the same folder. The installer checks for changed files before copying or removing anything. Widget preferences are managed by Plasma.
+
+## Carbon assets
+
+The adapted icons come from [@carbon/icons 11.93.0](https://registry.npmjs.org/@carbon/icons/-/icons-11.93.0.tgz) under the Apache 2.0 license. The icon theme and dashboard each include the license and attribution. Run `python3 tools/carbon.py /path/to/icons-11.93.0.tgz` to regenerate the palette-aware SVGs. The script checks the pinned SHA-512 digest before parsing the archive. Installation uses the included assets offline.
+
+[Compare blue, orange, pink and dark gray accents](specimens/takt-accents.png) or [view the dashboard at 145% with KDE’s pink highlight](specimens/dashboard-pink-145.png).
+
+## Development
+
+The generated SVGs and color files are included. Run `python3 tools/generate.py` for Plasma and `python3 tools/folders.py` for the folder icons. With Qt 6 development tools and Plasma installed, run these commands from the project root. Use your distribution’s Qt 6 tool paths if needed.
+
+```sh
+export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QT_QPA_PLATFORMTHEME=kde
+export XDG_DATA_HOME="$PWD/share"
+export XDG_CONFIG_HOME="$(mktemp -d)"
+printf '[Theme]\nname=takt\n' > "$XDG_CONFIG_HOME/plasmarc"
+sed 's/213,36,24/226,38,134/g' share/color-schemes/Takt.colors > "$XDG_CONFIG_HOME/kdeglobals"
+qmltestrunner -input tools
+bash style/build.sh "$XDG_CONFIG_HOME/qt6"
+"$(qtpaths6 --query QT_INSTALL_LIBEXECS)/moc" $(pkg-config --cflags Qt6Widgets) tools/tst_style.cpp -o "$XDG_CONFIG_HOME/tst_style.moc"
+c++ -std=c++17 -I"$XDG_CONFIG_HOME" tools/tst_style.cpp $(pkg-config --cflags --libs Qt6Widgets) -o "$XDG_CONFIG_HOME/teststyle"
+QT_PLUGIN_PATH="$XDG_CONFIG_HOME/qt6" "$XDG_CONFIG_HOME/teststyle"
+# Verify that a dark application palette cannot switch the widgets to dark mode.
+cp /usr/share/color-schemes/BreezeDark.colors "$XDG_CONFIG_HOME/kdeglobals"
+qmltestrunner -input tools
+cp share/color-schemes/Takt.colors "$XDG_CONFIG_HOME/kdeglobals"
+plasmawindowed --smoke-test org.takt.dashboard
+c++ -std=c++17 tools/render.cpp $(pkg-config --cflags --libs Qt6Quick Qt6Widgets) -o "$XDG_CONFIG_HOME/render"
+"$XDG_CONFIG_HOME/render" tools/Preview.qml preview.png
+"$XDG_CONFIG_HOME/render" tools/Controls.qml controls.png
+"$XDG_CONFIG_HOME/render" tools/Windows.qml windows.png
+```
+
+Use `tools/Live.qml` in place of `tools/Preview.qml` for a private local test. Live renders can include your network name and current media.

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="163">
+<defs>
+<style id="current-color-scheme" type="text/css">
+.ColorScheme-Highlight { color: #d52418; }
+</style>
+</defs>
+<rect x="76" y="0" width="2" height="2" fill="#ff00cc" id="hint-focus-over-base"/>
+<rect id="base-topleft" x="0" y="3" width="1" height="1" fill="#858582"/>
+<rect id="base-top" x="1" y="3" width="12" height="1" fill="#858582"/>
+<rect id="base-topright" x="13" y="3" width="1" height="1" fill="#858582"/>
+<rect id="base-left" x="0" y="4" width="1" height="12" fill="#858582"/>
+<rect id="base-center" x="1" y="4" width="12" height="12" fill="#ffffff"/>
+<rect id="base-right" x="13" y="4" width="1" height="12" fill="#858582"/>
+<rect id="base-bottomleft" x="0" y="16" width="1" height="1" fill="#858582"/>
+<rect id="base-bottom" x="1" y="16" width="12" height="1" fill="#858582"/>
+<rect id="base-bottomright" x="13" y="16" width="1" height="1" fill="#858582"/>
+<rect x="76" y="21" width="10" height="2" fill="#ff00cc" id="base-hint-left-margin"/>
+<rect x="76" y="24" width="10" height="2" fill="#ff00cc" id="base-hint-right-margin"/>
+<rect x="76" y="27" width="2" height="7" fill="#ff00cc" id="base-hint-top-margin"/>
+<rect x="76" y="35" width="2" height="7" fill="#ff00cc" id="base-hint-bottom-margin"/>
+<rect id="hover-topleft" x="0" y="43" width="1" height="1" fill="#161616"/>
+<rect id="hover-top" x="1" y="43" width="12" height="1" fill="#161616"/>
+<rect id="hover-topright" x="13" y="43" width="1" height="1" fill="#161616"/>
+<rect id="hover-left" x="0" y="44" width="1" height="12" fill="#161616"/>
+<rect id="hover-center" x="1" y="44" width="12" height="12" fill="none"/>
+<rect id="hover-right" x="13" y="44" width="1" height="12" fill="#161616"/>
+<rect id="hover-bottomleft" x="0" y="56" width="1" height="1" fill="#161616"/>
+<rect id="hover-bottom" x="1" y="56" width="12" height="1" fill="#161616"/>
+<rect id="hover-bottomright" x="13" y="56" width="1" height="1" fill="#161616"/>
+<rect x="76" y="61" width="6" height="2" fill="#ff00cc" id="hover-hint-left-margin"/>
+<rect x="76" y="64" width="6" height="2" fill="#ff00cc" id="hover-hint-right-margin"/>
+<rect x="76" y="67" width="2" height="6" fill="#ff00cc" id="hover-hint-top-margin"/>
+<rect x="76" y="74" width="2" height="6" fill="#ff00cc" id="hover-hint-bottom-margin"/>
+<rect id="focus-topleft" x="0" y="81" width="2" height="2" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focus-top" x="2" y="81" width="12" height="2" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focus-topright" x="14" y="81" width="2" height="2" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focus-left" x="0" y="83" width="2" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focus-center" x="2" y="83" width="12" height="12" fill="none"/>
+<rect id="focus-right" x="14" y="83" width="2" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focus-bottomleft" x="0" y="95" width="2" height="2" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focus-bottom" x="2" y="95" width="12" height="2" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focus-bottomright" x="14" y="95" width="2" height="2" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect x="76" y="101" width="6" height="2" fill="#ff00cc" id="focus-hint-left-margin"/>
+<rect x="76" y="104" width="6" height="2" fill="#ff00cc" id="focus-hint-right-margin"/>
+<rect x="76" y="107" width="2" height="6" fill="#ff00cc" id="focus-hint-top-margin"/>
+<rect x="76" y="114" width="2" height="6" fill="#ff00cc" id="focus-hint-bottom-margin"/>
+<rect id="focusframe-topleft" x="0" y="121" width="2" height="2" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focusframe-top" x="2" y="121" width="12" height="2" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focusframe-topright" x="14" y="121" width="2" height="2" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focusframe-left" x="0" y="123" width="2" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focusframe-center" x="2" y="123" width="12" height="12" fill="none"/>
+<rect id="focusframe-right" x="14" y="123" width="2" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focusframe-bottomleft" x="0" y="135" width="2" height="2" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focusframe-bottom" x="2" y="135" width="12" height="2" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="focusframe-bottomright" x="14" y="135" width="2" height="2" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect x="76" y="141" width="6" height="2" fill="#ff00cc" id="focusframe-hint-left-margin"/>
+<rect x="76" y="144" width="6" height="2" fill="#ff00cc" id="focusframe-hint-right-margin"/>
+<rect x="76" y="147" width="2" height="6" fill="#ff00cc" id="focusframe-hint-top-margin"/>
+<rect x="76" y="154" width="2" height="6" fill="#ff00cc" id="focusframe-hint-bottom-margin"/>
+</svg>

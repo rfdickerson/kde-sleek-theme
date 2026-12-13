@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="93">
+<defs>
+</defs>
+<rect x="76" y="0" width="2" height="2" fill="#ff00cc" id="hint-stretch-borders"/>
+<rect id="topleft" x="0" y="3" width="1" height="1" fill="#d2d2cf"/>
+<rect id="top" x="1" y="3" width="12" height="1" fill="#d2d2cf"/>
+<rect id="topright" x="13" y="3" width="1" height="1" fill="#d2d2cf"/>
+<rect id="left" x="0" y="4" width="1" height="12" fill="#d2d2cf"/>
+<rect id="center" x="1" y="4" width="12" height="12" fill="#ffffff"/>
+<rect id="right" x="13" y="4" width="1" height="12" fill="#d2d2cf"/>
+<rect id="bottomleft" x="0" y="16" width="1" height="1" fill="#d2d2cf"/>
+<rect id="bottom" x="1" y="16" width="12" height="1" fill="#d2d2cf"/>
+<rect id="bottomright" x="13" y="16" width="1" height="1" fill="#d2d2cf"/>
+<rect x="76" y="21" width="12" height="2" fill="#ff00cc" id="hint-left-margin"/>
+<rect x="76" y="24" width="12" height="2" fill="#ff00cc" id="hint-right-margin"/>
+<rect x="76" y="27" width="2" height="8" fill="#ff00cc" id="hint-top-margin"/>
+<rect x="76" y="36" width="2" height="8" fill="#ff00cc" id="hint-bottom-margin"/>
+<rect id="mask-topleft" x="0" y="45" width="1" height="1" fill="#000000"/>
+<rect id="mask-top" x="1" y="45" width="12" height="1" fill="#000000"/>
+<rect id="mask-topright" x="13" y="45" width="1" height="1" fill="#000000"/>
+<rect id="mask-left" x="0" y="46" width="1" height="12" fill="#000000"/>
+<rect id="mask-center" x="1" y="46" width="12" height="12" fill="#000000"/>
+<rect id="mask-right" x="13" y="46" width="1" height="12" fill="#000000"/>
+<rect id="mask-bottomleft" x="0" y="58" width="1" height="1" fill="#000000"/>
+<rect id="mask-bottom" x="1" y="58" width="12" height="1" fill="#000000"/>
+<rect id="mask-bottomright" x="13" y="58" width="1" height="1" fill="#000000"/>
+<rect id="shadow-topleft" x="0" y="63" width="1" height="1" fill="#000000" fill-opacity=".06"/>
+<rect id="shadow-top" x="1" y="63" width="12" height="1" fill="#000000" fill-opacity=".06"/>
+<rect id="shadow-topright" x="13" y="63" width="1" height="1" fill="#000000" fill-opacity=".06"/>
+<rect id="shadow-left" x="0" y="64" width="1" height="12" fill="#000000" fill-opacity=".06"/>
+<rect id="shadow-center" x="1" y="64" width="12" height="12" fill="none"/>
+<rect id="shadow-right" x="13" y="64" width="1" height="12" fill="#000000" fill-opacity=".06"/>
+<rect id="shadow-bottomleft" x="0" y="76" width="1" height="1" fill="#000000" fill-opacity=".06"/>
+<rect id="shadow-bottom" x="1" y="76" width="12" height="1" fill="#000000" fill-opacity=".06"/>
+<rect id="shadow-bottomright" x="13" y="76" width="1" height="1" fill="#000000" fill-opacity=".06"/>
+<rect x="76" y="81" width="1" height="2" fill="#ff00cc" id="shadow-hint-left-margin"/>
+<rect x="76" y="84" width="1" height="2" fill="#ff00cc" id="shadow-hint-right-margin"/>
+<rect x="76" y="87" width="2" height="1" fill="#ff00cc" id="shadow-hint-top-margin"/>
+<rect x="76" y="89" width="2" height="1" fill="#ff00cc" id="shadow-hint-bottom-margin"/>
+</svg>

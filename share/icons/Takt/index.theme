@@ -1,0 +1,27 @@
+[Icon Theme]
+Name=Takt
+Comment=Plum folders and IBM Carbon actions
+Inherits=breeze
+Directories=small,actions,places
+FollowsColorScheme=true
+
+[actions]
+Context=Actions
+Type=Scalable
+Size=16
+MinSize=12
+MaxSize=32
+
+[small]
+Context=Places
+Type=Scalable
+Size=20
+MinSize=12
+MaxSize=44
+
+[places]
+Context=Places
+Type=Scalable
+Size=64
+MinSize=45
+MaxSize=256

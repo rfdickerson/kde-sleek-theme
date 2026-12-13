@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="206">
+<defs>
+<style id="current-color-scheme" type="text/css">
+.ColorScheme-Highlight { color: #d52418; }
+</style>
+</defs>
+<rect x="76" y="0" width="40" height="18" fill="#ff00cc" id="hint-bar-size"/>
+<rect x="76" y="19" width="2" height="2" fill="#ff00cc" id="hint-tile-center"/>
+<rect id="inactive-topleft" x="0" y="22" width="1" height="1" fill="#858582"/>
+<rect id="inactive-top" x="1" y="22" width="12" height="1" fill="#858582"/>
+<rect id="inactive-topright" x="13" y="22" width="1" height="1" fill="#858582"/>
+<rect id="inactive-left" x="0" y="23" width="1" height="12" fill="#858582"/>
+<rect id="inactive-center" x="1" y="23" width="12" height="12" fill="#dededb"/>
+<rect id="inactive-right" x="13" y="23" width="1" height="12" fill="#858582"/>
+<rect id="inactive-bottomleft" x="0" y="35" width="1" height="1" fill="#858582"/>
+<rect id="inactive-bottom" x="1" y="35" width="12" height="1" fill="#858582"/>
+<rect id="inactive-bottomright" x="13" y="35" width="1" height="1" fill="#858582"/>
+<rect x="76" y="40" width="3" height="2" fill="#ff00cc" id="inactive-hint-left-margin"/>
+<rect x="76" y="43" width="3" height="2" fill="#ff00cc" id="inactive-hint-right-margin"/>
+<rect x="76" y="46" width="2" height="3" fill="#ff00cc" id="inactive-hint-top-margin"/>
+<rect x="76" y="50" width="2" height="3" fill="#ff00cc" id="inactive-hint-bottom-margin"/>
+<rect id="active-topleft" x="0" y="54" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="active-top" x="1" y="54" width="12" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="active-topright" x="13" y="54" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="active-left" x="0" y="55" width="1" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="active-center" x="1" y="55" width="12" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="active-right" x="13" y="55" width="1" height="12" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="active-bottomleft" x="0" y="67" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="active-bottom" x="1" y="67" width="12" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect id="active-bottomright" x="13" y="67" width="1" height="1" class="ColorScheme-Highlight" fill="currentColor"/>
+<rect x="76" y="72" width="2" height="2" fill="#ff00cc" id="active-hint-left-margin"/>
+<rect x="76" y="75" width="2" height="2" fill="#ff00cc" id="active-hint-right-margin"/>
+<rect x="76" y="78" width="2" height="2" fill="#ff00cc" id="active-hint-top-margin"/>
+<rect x="76" y="81" width="2" height="2" fill="#ff00cc" id="active-hint-bottom-margin"/>
+<g id="handle"><rect x="1" y="84" width="18" height="20" fill="#ffffff"/><rect x="1" y="84" width="18" height="20" fill="none" stroke="#161616"/></g>
+<g id="handle-hover"><rect x="1" y="108" width="18" height="20" fill="#ffffff"/><rect x="1" y="108" width="18" height="20" fill="none" class="ColorScheme-Highlight" stroke="currentColor"/></g>
+<g id="handle-pressed"><rect x="1" y="132" width="18" height="20" fill="#e5e5e3"/><rect x="1" y="132" width="18" height="20" fill="none" class="ColorScheme-Highlight" stroke="currentColor"/></g>
+<g id="handle-shadow"><rect x="1" y="156" width="18" height="20" fill="none"/><rect x="1" y="156" width="18" height="20" fill="none" stroke="none"/></g>
+<g id="handle-focus"><rect x="1" y="180" width="18" height="20" fill="none"/><rect x="1" y="180" width="18" height="20" fill="none" class="ColorScheme-Highlight" stroke="currentColor"/></g>
+</svg>

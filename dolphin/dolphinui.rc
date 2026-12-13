@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!DOCTYPE gui SYSTEM "kpartgui.dtd">
+<gui name="dolphin" version="1">
+  <ToolBar noMerge="1" name="mainToolBar" ToolButtonStyle="icononly">
+    <text context="@title:menu">Main Toolbar</text>
+    <Action name="go_back"/>
+    <Action name="go_forward"/>
+    <Action name="url_navigators"/>
+    <Action name="toggle_search"/>
+    <Action name="hamburger_menu"/>
+  </ToolBar>
+</gui>

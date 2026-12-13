@@ -1,0 +1,73 @@
+/* Dolphin only. Keep views and the draggable dock separator native. */
+DolphinMainWindow QToolBar#mainToolBar {
+    background: #f3f3f1;
+    border: none;
+    border-bottom: 1px solid #d2d2cf;
+    padding: 4px 8px;
+    spacing: 0;
+}
+DolphinMainWindow QToolBar#mainToolBar > QToolButton {
+    background: transparent;
+    color: #161616;
+    border: 2px solid transparent;
+    padding: 0;
+    min-width: 28px;
+    min-height: 29px;
+    border-radius: 0;
+}
+DolphinMainWindow QToolBar#mainToolBar > QToolButton:hover {
+    background: #e5e5e3;
+}
+DolphinMainWindow QToolBar#mainToolBar > QToolButton:focus {
+    border-color: palette(highlight);
+}
+DolphinMainWindow QToolBar#mainToolBar > QToolButton:pressed,
+DolphinMainWindow QToolBar#mainToolBar > QToolButton:checked {
+    background: #dededb;
+}
+DolphinMainWindow QToolBar#mainToolBar > QToolButton::menu-indicator {
+    image: none;
+    width: 0;
+}
+DolphinMainWindow QToolBar#mainToolBar KUrlNavigator {
+    background-color: #ffffff;
+    border: 1px solid #858582;
+    padding: 0 8px;
+    min-height: 30px;
+}
+DolphinMainWindow PlacesPanel {
+    background: #f3f3f1;
+    padding: 0;
+    border: none;
+}
+DolphinMainWindow::separator {
+    width: 1px;
+    background: #d2d2cf;
+}
+DolphinMainWindow::separator:hover {
+    background: palette(highlight);
+}
+DolphinMainWindow DolphinStatusBar KSqueezedTextLabel {
+    padding-left: 8px;
+}
+DolphinMainWindow DolphinStatusBar QLabel,
+DolphinMainWindow DolphinStatusBar StatusBarSpaceInfo QToolButton {
+    color: #525252;
+    font: 9pt "IBM Plex Sans";
+    letter-spacing: 0.32px;
+}
+DolphinMainWindow DolphinStatusBar QSlider::groove:horizontal {
+    background: #d2d2cf;
+    height: 4px;
+}
+DolphinMainWindow DolphinStatusBar QSlider::sub-page:horizontal {
+    background: palette(highlight);
+}
+DolphinMainWindow DolphinStatusBar QSlider::handle:horizontal {
+    width: 10px;
+    margin: -5px 0;
+    background: #525252;
+}
+DolphinMainWindow DolphinStatusBar QSlider::handle:horizontal:focus {
+    background: palette(highlight);
+}

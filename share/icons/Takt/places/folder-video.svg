@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="plum" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop stop-color="#86516f"/><stop offset="1" stop-color="#70405d"/>
+</linearGradient></defs>
+<path fill="#59354e" d="M2 6H22L28 12H62V56H2Z"/>
+<path fill="url(#plum)" d="M2 20H22L28 16H62V58H2Z"/>
+<path d="M20 27H44V47H20Z M25 27V47 M39 27V47 M20 32H25 M20 37H25 M20 42H25 M39 32H44 M39 37H44 M39 42H44" stroke="#fff" stroke-width="2" fill="none"/>
+</svg>
