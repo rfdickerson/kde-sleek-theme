@@ -1,8 +1,18 @@
 # Takt for KDE Plasma 6
 
-Takt is a light, Swiss-inspired theme for Plasma 6. Bold IBM Plex headings, fine rules and a 24px grid organize the six sections of **Takt Dashboard**. The full dashboard numbers the sections from 01 to 06, with candy-colored numbers, short rules and progress fills on white cards. Standalone widgets use [IBM Carbon](https://www.carbondesignsystem.com/) icons in the same space.
+Takt is a light, Swiss-inspired theme for Plasma 6. It pairs IBM Plex typography with [IBM Carbon](https://www.carbondesignsystem.com/) icons, a coordinated set of desktop styles and an optional six-part dashboard.
 
 ![Dashboard rendered in Qt with sample data](preview.png)
+
+## Design philosophy
+
+In German, *Takt* can mean both rhythm and tact. A familiar rhythm tells you where to look. Tact is knowing how little of your attention a desktop should ask for.
+
+Takt borrows the grid and typographic hierarchy of Swiss graphic design to support two ways of reading. Glance down the right edge of the system monitor and you can compare CPU, memory and GPU usage. Follow one row across and you can see how that reading changed over the last minute. Bold figures, fine rules and generous margins make room for both kinds of attention.
+
+Paper-white surfaces give small touches of color their character. A green battery gauge and a violet playback bar give two similar shapes distinct identities. Your KDE accent marks the active window, the selected date and the controls that have focus. Each has a distinct shape or position so the layout still reads clearly in graphite.
+
+The same restraint guides motion. When the calendar slides to another month, the weekday headings stay put. When a chart scrolls, its scale holds steady. Keeping those reference points in place lets you follow what changed and get back to your work.
 
 ## Use it
 
