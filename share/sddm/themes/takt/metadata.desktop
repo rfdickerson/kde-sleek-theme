@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Takt
+Description=Swiss typography and Signal artwork
+Type=sddm-theme
+Version=1.6.90
+License=MIT
+MainScript=Main.qml
+Screenshot=preview.png
+Theme-Id=takt
+Theme-API=2.0
+QtVersion=6

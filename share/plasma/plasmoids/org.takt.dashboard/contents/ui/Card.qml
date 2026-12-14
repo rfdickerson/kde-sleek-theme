@@ -1,3 +1,4 @@
+import "Contrast.js" as Contrast
 import QtQuick
 import org.kde.kirigami as Kirigami
 import "Metrics.js" as M
@@ -9,7 +10,7 @@ Item {
     Kirigami.Theme.backgroundColor: "#ffffff"
     Kirigami.Theme.textColor: "#161616"
     Kirigami.Theme.positiveTextColor: "#0e6027"
-    readonly property color accent: Kirigami.Theme.highlightColor
+    readonly property color accent: Contrast.onLight(Kirigami.Theme.highlightColor, Qt.rgba(1,1,1,1))
     readonly property color ink: Kirigami.Theme.textColor
     readonly property color secondary: "#525252"
     property string title

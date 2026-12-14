@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="111">
+<defs>
+</defs>
+<rect x="76" y="0" width="8" height="8" fill="#ff00cc" id="hint-scrollbar-size"/>
+<rect id="background-horizontal-topleft" x="0" y="9" width="1" height="1" fill="none"/>
+<rect id="background-horizontal-top" x="1" y="9" width="12" height="1" fill="none"/>
+<rect id="background-horizontal-topright" x="13" y="9" width="1" height="1" fill="none"/>
+<rect id="background-horizontal-left" x="0" y="10" width="1" height="12" fill="none"/>
+<rect id="background-horizontal-center" x="1" y="10" width="12" height="12" fill="none"/>
+<rect id="background-horizontal-right" x="13" y="10" width="1" height="12" fill="none"/>
+<rect id="background-horizontal-bottomleft" x="0" y="22" width="1" height="1" fill="none"/>
+<rect id="background-horizontal-bottom" x="1" y="22" width="12" height="1" fill="none"/>
+<rect id="background-horizontal-bottomright" x="13" y="22" width="1" height="1" fill="none"/>
+<rect id="background-vertical-topleft" x="0" y="27" width="1" height="1" fill="none"/>
+<rect id="background-vertical-top" x="1" y="27" width="12" height="1" fill="none"/>
+<rect id="background-vertical-topright" x="13" y="27" width="1" height="1" fill="none"/>
+<rect id="background-vertical-left" x="0" y="28" width="1" height="12" fill="none"/>
+<rect id="background-vertical-center" x="1" y="28" width="12" height="12" fill="none"/>
+<rect id="background-vertical-right" x="13" y="28" width="1" height="12" fill="none"/>
+<rect id="background-vertical-bottomleft" x="0" y="40" width="1" height="1" fill="none"/>
+<rect id="background-vertical-bottom" x="1" y="40" width="12" height="1" fill="none"/>
+<rect id="background-vertical-bottomright" x="13" y="40" width="1" height="1" fill="none"/>
+<rect id="slider-topleft" x="0" y="45" width="1" height="1" fill="#858582"/>
+<rect id="slider-top" x="1" y="45" width="12" height="1" fill="#858582"/>
+<rect id="slider-topright" x="13" y="45" width="1" height="1" fill="#858582"/>
+<rect id="slider-left" x="0" y="46" width="1" height="12" fill="#858582"/>
+<rect id="slider-center" x="1" y="46" width="12" height="12" fill="#858582"/>
+<rect id="slider-right" x="13" y="46" width="1" height="12" fill="#858582"/>
+<rect id="slider-bottomleft" x="0" y="58" width="1" height="1" fill="#858582"/>
+<rect id="slider-bottom" x="1" y="58" width="12" height="1" fill="#858582"/>
+<rect id="slider-bottomright" x="13" y="58" width="1" height="1" fill="#858582"/>
+<rect x="76" y="63" width="3" height="3" fill="#ff00cc" id="slider-hint-left-inset"/>
+<rect x="76" y="67" width="3" height="3" fill="#ff00cc" id="slider-hint-right-inset"/>
+<rect x="76" y="71" width="3" height="3" fill="#ff00cc" id="slider-hint-top-inset"/>
+<rect x="76" y="75" width="3" height="3" fill="#ff00cc" id="slider-hint-bottom-inset"/>
+<rect id="mouseover-slider-topleft" x="0" y="79" width="1" height="1" fill="#161616"/>
+<rect id="mouseover-slider-top" x="1" y="79" width="12" height="1" fill="#161616"/>
+<rect id="mouseover-slider-topright" x="13" y="79" width="1" height="1" fill="#161616"/>
+<rect id="mouseover-slider-left" x="0" y="80" width="1" height="12" fill="#161616"/>
+<rect id="mouseover-slider-center" x="1" y="80" width="12" height="12" fill="#161616"/>
+<rect id="mouseover-slider-right" x="13" y="80" width="1" height="12" fill="#161616"/>
+<rect id="mouseover-slider-bottomleft" x="0" y="92" width="1" height="1" fill="#161616"/>
+<rect id="mouseover-slider-bottom" x="1" y="92" width="12" height="1" fill="#161616"/>
+<rect id="mouseover-slider-bottomright" x="13" y="92" width="1" height="1" fill="#161616"/>
+<rect x="76" y="97" width="2" height="2" fill="#ff00cc" id="mouseover-slider-hint-left-inset"/>
+<rect x="76" y="100" width="2" height="2" fill="#ff00cc" id="mouseover-slider-hint-right-inset"/>
+<rect x="76" y="103" width="2" height="2" fill="#ff00cc" id="mouseover-slider-hint-top-inset"/>
+<rect x="76" y="106" width="2" height="2" fill="#ff00cc" id="mouseover-slider-hint-bottom-inset"/>
+</svg>

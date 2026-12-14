@@ -1,5 +1,7 @@
+#include <array>
 #include <QApplication>
 #include <QDockWidget>
+#include <cmath>
 #include <QListView>
 #include <QMainWindow>
 #include <QPainter>
@@ -20,6 +22,40 @@ bool inside(const QWidget *w, const char *type) {
     return false;
 }
 
+double luminance(QColor c) {
+    // Work in the same 8-bit space as the final painted pixels.
+    static const auto linear = [] {
+        std::array<double, 256> table{};
+        for (int i = 0; i < 256; ++i) {
+            const double x = i / 255.;
+            table[i] = x <= .04045 ? x / 12.92 : std::pow((x + .055) / 1.055, 2.4);
+        }
+        return table;
+    }();
+    return .2126 * linear[c.red()] + .7152 * linear[c.green()] + .0722 * linear[c.blue()];
+}
+
+// Only adjust the painted indicator. Leave the user's palette and tints alone.
+QColor indicatorColor(QColor accent, QColor surface) {
+    const double limit = (luminance(surface) + .05) / 3 - .05;
+    if (luminance(accent) <= limit) return accent;
+    int low = 0, high = 256;
+    auto scaled = [accent](int factor) {
+        auto channel = [factor](int value) { return (value * factor + 128) / 256; };
+        return QColor(channel(accent.red()), channel(accent.green()), channel(accent.blue()));
+    };
+    while (high - low > 1) {
+        int mid = (low + high) / 2;
+        if (luminance(scaled(mid)) <= limit) low = mid;
+        else high = mid;
+    }
+    return scaled(low);
+}
+
+QColor markColor(QColor background) {
+    return luminance(background) > .179 ? Qt::black : Qt::white;
+}
+
 void frame(QPainter *p, QRect r, QColor color) {
     p->fillRect(r.left(), r.top(), r.width(), 1, color);
     p->fillRect(r.left(), r.top(), 1, r.height(), color);
@@ -31,83 +67,6 @@ void focusFrame(QPainter *p, QRect r, QColor color) {
     frame(p, r, color);
     frame(p, r.adjusted(1,1,-1,-1), color);
 }
-
-// Keep KIO's live capacity checks, low-space warnings, eject actions and tooltips.
-// Its delegate paints the section and first place together with the same font.
-class PlacesDelegate final : public QAbstractItemDelegate {
-    QListView *view;
-    QAbstractItemDelegate *native;
-    int groupRole, hiddenRole, capacityRole, ejectRole;
-
-    bool startsGroup(const QModelIndex &index) const {
-        int row = index.row() - 1;
-        while (row >= 0 && view->isRowHidden(row)) --row;
-        return !view->isRowHidden(index.row()) &&
-               (row < 0 || index.siblingAtRow(row).data(groupRole) != index.data(groupRole));
-    }
-
-    int rowHeight(const QModelIndex &index) const {
-        return qMax(capacityRole >= 0 && index.data(capacityRole).toBool() ? 48 : 32,
-                    qMax(view->iconSize().height(), view->fontMetrics().height()) + 8);
-    }
-
-public:
-    explicit PlacesDelegate(QListView *list, const QHash<int,QByteArray> &roles)
-        : QAbstractItemDelegate(list), view(list), native(list->itemDelegate()),
-          groupRole(roles.key("group", -1)), hiddenRole(roles.key("isGroupHidden", -1)),
-          capacityRole(roles.key("isCapacityBarRecommended", -1)),
-          ejectRole(roles.key("isTeardownOverlayRecommended", -1)) {}
-
-    QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override {
-        const int header = startsGroup(index) ? qMax(40, view->fontMetrics().height() + 16) : 0;
-        return QSize(option.rect.width(), header + rowHeight(index));
-    }
-
-    void paint(QPainter *p, const QStyleOptionViewItem &option, const QModelIndex &index) const override {
-        if (p->device() != view->viewport() || option.rect.width() < 96)
-            return native->paint(p, option, index);
-        p->save();
-        auto opt = option;
-        const bool rtl = opt.direction == Qt::RightToLeft;
-        const int header = opt.rect.height() - rowHeight(index);
-        if (header > 0 && startsGroup(index) && !index.data(hiddenRole).toBool()) {
-            const QRect label = opt.rect.adjusted(16, 16, -16, 0);
-            QFont font = opt.font;
-            font.setPointSizeF(qMax(9., font.pointSizeF() - 1.5));
-            font.setWeight(QFont::DemiBold);
-            p->setFont(font);
-            p->setPen(QColor(0xff525252));
-            p->drawText(label.left(), label.top(), label.width(), header - 24,
-                        Qt::AlignLeading | Qt::AlignVCenter,
-                        p->fontMetrics().elidedText(index.data(groupRole).toString(), Qt::ElideRight, label.width()));
-            // Clip just the native heading. KIO reserves the view font plus
-            // three 4px margins at the start of a group.
-            p->setClipRect(opt.rect.adjusted(0, header, 0, 0), Qt::IntersectClip);
-            opt.rect.setTop(opt.rect.top() + header - view->fontMetrics().height() - 3*(4 + view->spacing()));
-        }
-        if (opt.state & QStyle::State_Selected) opt.font.setWeight(QFont::DemiBold);
-        opt.fontMetrics = QFontMetrics(opt.font);
-        p->setFont(opt.font);
-        opt.palette.setColor(QPalette::Highlight, 0xff6f6f6f);
-        // KIO positions icons relative to the row and text relative to the
-        // viewport. Inset both while leaving the eject button at its hit area.
-        const bool eject = index.data(ejectRole).toBool();
-        const int offset = rtl ? (eject ? 0 : 8) : (eject ? 12 : 24);
-        p->translate(offset, 0);
-        const int inset = eject ? 0 : 20;
-        opt.rect = QStyle::visualRect(opt.direction, option.rect,
-            option.rect.adjusted(12, opt.rect.top() - option.rect.top(), -inset, 0)).translated(-offset, 0);
-        native->paint(p, opt, index);
-        p->restore();
-    }
-
-    bool helpEvent(QHelpEvent *event, QAbstractItemView *v, const QStyleOptionViewItem &option,
-                   const QModelIndex &index) override {
-        return native->helpEvent(event, v, option, index);
-    }
-
-    QAbstractItemDelegate *original() const { return native; }
-};
 
 class Takt final : public QProxyStyle {
 public:
@@ -135,17 +94,25 @@ public:
             pal.setColor(QPalette::Disabled, role, 0xff727272);
         }
         pal.setColor(QPalette::PlaceholderText, 0xff525252);
+        // Preserve a readable user-specified pair. Only replace failing text.
+        for (auto group : {QPalette::Active, QPalette::Inactive}) {
+            const auto background = pal.color(group, QPalette::Highlight);
+            const double a = luminance(background) + .05;
+            const double b = luminance(pal.color(group, QPalette::HighlightedText)) + .05;
+            if (qMax(a, b) < 4.5 * qMin(a, b))
+                pal.setColor(group, QPalette::HighlightedText, markColor(background));
+        }
+        pal.setColor(QPalette::ToolTipBase, paper);
+        pal.setColor(QPalette::ToolTipText, ink);
     }
 
     void polish(QWidget *w) override {
         QProxyStyle::polish(w);
         if (w->inherits("PlacesPanel") && inside(w, "DolphinMainWindow")) {
             auto *list = qobject_cast<QListView *>(w);
-            if (list && list->model() && list->itemDelegate() &&
-                list->itemDelegate()->inherits("KFilePlacesViewDelegate")) {
-                const auto roles = list->model()->roleNames();
-                if (roles.key("group", -1) >= 0)
-                    list->setItemDelegate(new PlacesDelegate(list, roles));
+            // KIO's mouse event handler expects its own KFilePlacesViewDelegate.
+            // Keep painting and hit testing together, including headings and eject buttons.
+            if (list) {
                 // Give an undersized default panel room for the labels, once.
                 // Leave the dock freely resizable, including on narrow windows.
                 QTimer::singleShot(0, list, [list] {
@@ -170,12 +137,6 @@ public:
     void unpolish(QWidget *w) override {
         if (w->inherits("PlacesPanel") || w->inherits("KItemListContainerViewport")) {
             w->removeEventFilter(this);
-            if (auto *list = qobject_cast<QListView *>(w)) {
-                if (auto *delegate = dynamic_cast<PlacesDelegate *>(list->itemDelegate())) {
-                    list->setItemDelegate(delegate->original());
-                    delegate->deleteLater();
-                }
-            }
         }
         QProxyStyle::unpolish(w);
     }
@@ -207,6 +168,15 @@ public:
             if (!w && QCoreApplication::applicationName() == "dolphin")
                 return qBound(16, 96 - 48 - 6 - qCeil(QFontMetricsF(QApplication::font()).lineSpacing()), 24);
             break;
+        case PM_IndicatorWidth:
+        case PM_IndicatorHeight:
+        case PM_ExclusiveIndicatorWidth:
+        case PM_ExclusiveIndicatorHeight: return 20;
+        case PM_CheckBoxLabelSpacing:
+        case PM_RadioButtonLabelSpacing:
+            return 8;
+        case PM_ScrollBarExtent: return 14;
+        case PM_ScrollBarSliderMin: return 28;
         case PM_ToolBarIconSize: return 16;
         case PM_ToolBarItemSpacing: return 4;
         case PM_LayoutHorizontalSpacing:
@@ -216,11 +186,56 @@ public:
         return QProxyStyle::pixelMetric(metric, o, w);
     }
 
+    QSize sizeFromContents(ContentsType type, const QStyleOption *option, const QSize &size,
+                           const QWidget *widget = nullptr) const override {
+        QSize result = QProxyStyle::sizeFromContents(type, option, size, widget);
+        if (type == CT_MenuItem) {
+            const auto *item = qstyleoption_cast<const QStyleOptionMenuItem *>(option);
+            if (item && (item->menuItemType == QStyleOptionMenuItem::Normal ||
+                         item->menuItemType == QStyleOptionMenuItem::SubMenu))
+                result.setHeight(qMax(result.height(), qMax(30, item->fontMetrics.height() + 10)));
+        } else if (type == CT_PushButton && inside(widget, "QDialogButtonBox")) {
+            result = result.expandedTo(QSize(88, qMax(32, size.height() + 10)));
+        }
+        return result;
+    }
+
     void drawPrimitive(PrimitiveElement pe, const QStyleOption *o, QPainter *p,
                        const QWidget *w = nullptr) const override {
         const QRect r = o->rect;
         const auto state = o->state;
-        const QColor accent = o->palette.highlight().color();
+        const QColor raw = o->palette.highlight().color();
+        const QColor accent = indicatorColor(raw, panel);
+        if (pe == PE_Frame && w && w->inherits("QAbstractScrollArea")) {
+            frame(p, r, (state & State_HasFocus) ? accent : QColor(line));
+            return;
+        }
+        if (pe == PE_PanelLineEdit) {
+            if (const auto *field = qstyleoption_cast<const QStyleOptionFrame *>(o)) {
+                p->fillRect(r, field->palette.base());
+                if (field->lineWidth > 0) drawPrimitive(PE_FrameLineEdit, o, p, w);
+                return;
+            }
+        }
+        if (pe == PE_PanelTipLabel) {
+            p->fillRect(r, paper);
+            frame(p, r, edge);
+            return;
+        }
+        if (pe == PE_IndicatorBranch && (state & State_Children) && qMin(r.width(), r.height()) >= 10) {
+            p->save();
+            p->setRenderHint(QPainter::Antialiasing);
+            p->translate(QRectF(r).center());
+            if (state & State_Open) p->rotate(90);
+            else if (o->direction == Qt::RightToLeft) p->rotate(180);
+            const auto role = (state & State_Selected) && !inside(w, "KItemListContainer")
+                ? QPalette::HighlightedText : QPalette::Text;
+            const auto group = (state & State_Enabled) ? QPalette::Active : QPalette::Disabled;
+            p->setPen(QPen(o->palette.color(group, role), 1.5, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
+            p->drawPolyline(QPolygonF{QPointF(-2,-4), QPointF(2,0), QPointF(-2,4)});
+            p->restore();
+            return;
+        }
         if (pe == PE_PanelStatusBar) {
             p->fillRect(r, panel);
             p->fillRect(r.left(), r.top(), r.width(), 1, line);
@@ -249,7 +264,8 @@ public:
                 area.setLeft(-qRound(p->worldTransform().dx()));
                 area.setWidth(viewport->width());
             }
-            const QColor highlight = nav && target ? target->palette().highlight().color() : accent;
+            const QColor highlight = indicatorColor(nav && target ? target->palette().highlight().color() : raw,
+                                                    selected ? 0xffdededb : 0xffeaeae8);
             if (selected || (state & State_MouseOver))
                 p->fillRect(area, selected ? QColor(0xffdededb) : QColor(0xffeaeae8));
             if (selected && nav) {
@@ -265,7 +281,10 @@ public:
             const auto box = alignedRect(o->direction, Qt::AlignCenter, QSize(16,16).boundedTo(r.size()), r);
             p->save();
             p->setRenderHint(QPainter::Antialiasing);
-            p->setPen((state & (State_HasFocus | State_MouseOver)) ? fill : QColor(edge));
+            const bool enabled = state & State_Enabled;
+            if (enabled && (state & State_HasFocus) && r.width() >= 20 && r.height() >= 20)
+                frame(p, box.adjusted(-2,-2,2,2), accent);
+            p->setPen(enabled && (state & (State_HasFocus | State_MouseOver)) ? fill : QColor(edge));
             p->setBrush(QColor(paper));
             if (pe == PE_IndicatorRadioButton) {
                 p->drawEllipse(box.adjusted(1,1,-1,-1));
@@ -280,7 +299,7 @@ public:
                 else {
                     p->translate(box.topLeft());
                     p->scale(box.width()/16., box.height()/16.);
-                    p->setPen(QPen(fill.lightnessF() > .65 ? Qt::black : Qt::white, 2));
+                    p->setPen(QPen(markColor(fill), 2));
                     if (state & State_NoChange) p->drawLine(4,8,12,8);
                     else p->drawPolyline(QPolygon{QPoint(3,8), QPoint(7,12), QPoint(13,4)});
                 }
@@ -294,12 +313,14 @@ public:
                 return QProxyStyle::drawPrimitive(pe, o, p, w);
             const bool down = state & (State_On | State_Sunken);
             p->fillRect(r, down ? 0xffe5e5e3 : (state & State_MouseOver) ? panel : paper);
-            if (down || (state & State_HasFocus)) focusFrame(p, r, accent);
+            if (!(state & State_Enabled)) frame(p, r, line);
+            else if (down || (state & State_HasFocus)) focusFrame(p, r, indicatorColor(raw, down ? 0xffe5e5e3 : panel));
             else frame(p, r, (state & State_MouseOver) ? ink : edge);
             return;
         }
         if (pe == PE_FrameLineEdit) {
-            if (state & State_HasFocus) focusFrame(p, r, accent);
+            if (!(state & State_Enabled)) frame(p, r, line);
+            else if (state & State_HasFocus) focusFrame(p, r, accent);
             else frame(p, r, (state & State_MouseOver) ? ink : edge);
             return;
         }
@@ -308,6 +329,21 @@ public:
 
     void drawControl(ControlElement ce, const QStyleOption *o, QPainter *p,
                      const QWidget *w = nullptr) const override {
+        // Breeze paints the whole button itself, bypassing PE_PanelButtonCommand.
+        // Retain its label layout and leave menu buttons to its arrow handling.
+        if (ce == CE_PushButton) {
+            const auto *button = qstyleoption_cast<const QStyleOptionButton *>(o);
+            if (button && !(button->features & (QStyleOptionButton::HasMenu | QStyleOptionButton::Flat |
+                                                QStyleOptionButton::CommandLinkButton))) {
+                drawPrimitive(PE_PanelButtonCommand, button, p, w);
+                if ((button->features & QStyleOptionButton::DefaultButton) && (button->state & State_Enabled))
+                    frame(p, button->rect, indicatorColor(button->palette.highlight().color(), panel));
+                auto label = *button;
+                label.rect = subElementRect(SE_PushButtonContents, button, w);
+                QProxyStyle::drawControl(CE_PushButtonLabel, &label, p, w);
+                return;
+            }
+        }
         if (ce == CE_TabBarTabShape) {
             const auto *tab = qstyleoption_cast<const QStyleOptionTab *>(o);
             if (tab) {
@@ -336,7 +372,7 @@ public:
                         indicator = QRect(r.left(), r.top(), r.width(), thickness);
                         break;
                     }
-                    p->fillRect(indicator.intersected(r), tab->palette.highlight());
+                    p->fillRect(indicator.intersected(r), indicatorColor(tab->palette.highlight().color(), selected ? panel : 0xffeaeae8));
                 }
                 return;
             }
@@ -346,8 +382,11 @@ public:
             return;
         }
         if (ce == CE_ScrollBarSlider) {
-            const QRect r = o->rect.adjusted(1,1,-1,-1);
-            p->fillRect(r, o->state & (State_MouseOver | State_Sunken) ? ink : edge);
+            const bool hot = (o->state & State_Enabled) && (o->state & (State_MouseOver | State_Sunken));
+            const int inset = hot ? 2 : 4;
+            const QRect r = (o->state & State_Horizontal) ? o->rect.adjusted(0,inset,0,-inset)
+                                                         : o->rect.adjusted(inset,0,-inset,0);
+            p->fillRect(r.isEmpty() ? o->rect : r, hot ? ink : edge);
             return;
         }
         if (ce == CE_MenuItem || ce == CE_MenuBarItem) {
@@ -359,15 +398,20 @@ public:
                     return;
                 }
                 if ((item->state & State_Enabled) && (item->state & (State_Selected | State_Sunken))) {
-                    constexpr QRgb plum = 0xff70435f, plumTint = 0xfff0e6ed;
+                    const QColor accent = item->palette.highlight().color();
+                    const auto tint = [](int channel) { return 255 - qRound(.13 * (255 - channel)); };
+                    const QColor wash(tint(accent.red()), tint(accent.green()), tint(accent.blue()));
                     auto selected = *item;
-                    selected.palette.setColor(QPalette::Highlight, plumTint);
+                    // Draw only the native label, shortcut and check indicator.
+                    selected.state &= ~(State_Selected | State_Sunken | State_MouseOver);
+                    selected.palette.setColor(QPalette::Window, wash);
+                    selected.palette.setColor(QPalette::Highlight, wash);
                     selected.palette.setColor(QPalette::HighlightedText, ink);
                     p->save();
-                    p->fillRect(area, plumTint);
+                    p->fillRect(area, wash);
                     QProxyStyle::drawControl(ce, &selected, p, w);
                     const QRect rail(area.topLeft(), QSize(qMin(3, area.width()), area.height()));
-                    p->fillRect(visualRect(item->direction, area, rail), plum);
+                    p->fillRect(visualRect(item->direction, area, rail), indicatorColor(accent, wash));
                     p->restore();
                     return;
                 }
@@ -383,7 +427,7 @@ public:
                 const int width = qRound(track.width() * qBound(0., fraction, 1.));
                 const bool reverse = (bar->direction == Qt::RightToLeft) != bar->invertedAppearance;
                 p->fillRect(reverse ? track.right()+1-width : track.left(), track.top(), width, track.height(),
-                            bar->palette.highlight());
+                            indicatorColor(bar->palette.highlight().color(), line));
                 return;
             }
         }

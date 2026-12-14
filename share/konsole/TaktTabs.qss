@@ -1,0 +1,26 @@
+QTabBar {
+    background: #f3f3f1;
+    font-family: "IBM Plex Sans";
+}
+QTabBar::tab {
+    min-width: 2em;
+    max-width: 25em;
+    padding: 6px 12px;
+    background: #f3f3f1;
+    color: #525252;
+    border: 1px solid #d2d2cf;
+    border-left: none;
+    border-radius: 0;
+}
+QTabBar::tab:!selected:hover {
+    background: #eaeae8;
+    color: #161616;
+}
+QTabBar::tab:selected {
+    background: white;
+    color: #161616;
+}
+QTabBar::tab:top:selected { border-top: 3px solid palette(highlight); padding-top: 4px; }
+QTabBar::tab:bottom:selected { border-bottom: 3px solid palette(highlight); padding-bottom: 4px; }
+QTabBar::tab:left:selected { border-left: 3px solid palette(highlight); padding-left: 9px; }
+QTabBar::tab:right:selected { border-right: 3px solid palette(highlight); padding-right: 10px; }

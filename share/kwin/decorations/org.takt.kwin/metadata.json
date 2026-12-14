@@ -4,7 +4,14 @@
         "Id": "org.takt.kwin",
         "Name": "Takt",
         "Description": "Accent-tinted title bars with flat window controls and a system accent stripe",
-        "Version": "1.5.7",
-        "License": "MIT"
+        "Version": "1.6.90",
+        "License": "MIT",
+        "Authors": [
+            {
+                "Name": "Takt contributors"
+            }
+        ],
+        "Website": "https://github.com/rfdickerson/kde-sleek-theme",
+        "BugReportUrl": "https://github.com/rfdickerson/kde-sleek-theme/issues"
     }
 }

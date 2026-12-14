@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Id": "org.takt.switcher",
+        "Name": "Takt",
+        "Description": "Numbered window previews with a selection rule in your KDE accent",
+        "Icon": "preferences-system-windows-switcher-thumbnail-grid",
+        "License": "MIT",
+        "Version": "1.6.90",
+        "Authors": [
+            {
+                "Name": "Takt contributors"
+            }
+        ],
+        "Website": "https://github.com/rfdickerson/kde-sleek-theme",
+        "BugReportUrl": "https://github.com/rfdickerson/kde-sleek-theme/issues"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

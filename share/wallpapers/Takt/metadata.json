@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Id": "Takt",
+        "Name": "Takt — Signal",
+        "License": "MIT",
+        "Version": "1.6.90",
+        "Authors": [
+            {
+                "Name": "Takt contributors"
+            }
+        ],
+        "Website": "https://github.com/rfdickerson/kde-sleek-theme",
+        "BugReportUrl": "https://github.com/rfdickerson/kde-sleek-theme/issues"
+    }
+}

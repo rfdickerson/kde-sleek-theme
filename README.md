@@ -1,5 +1,7 @@
 # Takt for KDE Plasma 6
 
+**1.7.0 Beta 1** · [Release notes](release/NOTES.md) · [Installation](#use-it) · [Credits](NOTICE.md) · [Report a bug](https://github.com/rfdickerson/kde-sleek-theme/issues)
+
 Takt is a light, Swiss-inspired theme for Plasma 6. It pairs IBM Plex typography with [IBM Carbon](https://www.carbondesignsystem.com/) icons, a coordinated set of desktop styles and an optional six-part dashboard.
 
 ![Dashboard rendered in Qt with sample data](preview.png)
@@ -16,6 +18,8 @@ The same restraint guides motion. When the calendar slides to another month, the
 
 ## Use it
 
+Download the [complete Plasma 6 bundle](https://github.com/rfdickerson/kde-sleek-theme/releases) or use this checkout. Install IBM Plex Sans, Mono and Serif for the intended typography. The optional Dolphin profile and login screen have separate installation steps.
+
 1. From the unpacked folder, run `bash install.sh` as your usual desktop user. The installer copies the theme packages into your XDG data directory, normally `~/.local/share`.
 2. Open **System Settings → Colors & Themes → Global Theme**. Choose **Takt** and apply the appearance settings. Or choose **Takt** separately in **Plasma Style** and **Colors**.
 3. Right-click the desktop, open **Add Widgets**, and drag **Takt Dashboard** onto your desktop. The widget also works with other Plasma styles.
@@ -27,13 +31,54 @@ Takt uses new package IDs. If you used the theme under its previous name, the ol
 
 The global theme selects the Plasma style, color scheme, Takt icons, fonts and KWin decoration. Breeze supplies icons outside the Carbon set. Use **Plasma Style** alone to keep your current fonts and window borders. Wallpaper and desktop layout stay yours. The preview uses a neutral gray background (`#E4E4E1`).
 
+## KRunner
+
+Select **Takt** under Plasma Style and Icons, then press **Alt+Space**. A thin accent line marks the focused field. The current result has a tinted background and a solid accent bar. The help, pin, configure, search and clear actions use Carbon icons. These changes also apply to other Plasma controls using the same theme assets. KRunner keeps its standard layout, search providers and shortcuts.
+
+![Plasma search field and Milou result rows with sample data](specimens/krunner.png)
+
+## Automatic contrast
+
+The Takt Qt widget style, dashboard and Alt+Tab switcher darken bright indicators on light surfaces to reach 3:1. The style changes selected text to black or white when its contrast is below 4.5:1. The calendar chooses a contrasting date label. Your KDE accent and desktop color settings remain unchanged. Static Plasma SVG controls and the Konsole tab stylesheet still use KDE’s highlight directly.
+
+[Review the contrast measurements](specimens/contrast.md) or run `python3 tools/contrast.py` from the project root to compare your current KDE palette with Breeze Light and Takt.
+
+## Alt+Tab window switcher
+
+After installation, open **System Settings → Window Management → Task Switcher**. Choose **Takt** for the main visualization and apply. Hold Alt and press Tab or Shift+Tab to cycle, use the arrow keys to move around the grid, or click a window. The numbers show the current order. KWin controls ordering, filtering and shortcuts.
+
+![Takt in KDE’s Task Switcher preview](specimens/switcher.png)
+
+Switch back to **Thumbnail Grid** or another layout before uninstalling Takt.
+
+## Desktop wallpaper
+
+Choose **Takt — Folio** in Desktop and Wallpaper settings for layered paper and a vermilion disc. The installer keeps your current wallpaper.
+
+## Login and lock screens
+
+![Takt SDDM preview with sample data](share/sddm/themes/takt/preview.png)
+
+The user installer adds **Takt — Signal** to the wallpaper collection. It leaves your current backgrounds and login manager unchanged. Select Signal under **System Settings → Screen Locking → Appearance**. Keep the clock enabled. Plasma draws the clock, unlock prompt and media controls.
+
+On **Plasma Login Manager**, open **Login Screen** in System Settings and select the same image as the background. If it is missing from the picker, browse to [Signal landscape](share/wallpapers/Takt/contents/images/3840x2160.png) or [Signal portrait](share/wallpapers/Takt/contents/images/2160x3840.png). Apply the change with administrator permission. The native login screen retains its own controls.
+
+On **SDDM with Qt 6**, preview the separate theme from the unpacked folder with `sddm-greeter-qt6 --test-mode --theme "$PWD/share/sddm/themes/takt"`. Test mode may omit sessions and power actions. To install on an SDDM system, copy the theme to a new system directory and select **Takt** in the SDDM settings panel.
+
+```sh
+sudo mkdir /usr/share/sddm/themes/takt &&
+    sudo install -m 0644 share/sddm/themes/takt/* /usr/share/sddm/themes/takt/
+```
+
+Switch back to another login theme before removing that system directory. Choose a different lock wallpaper before uninstalling Takt. The user installer only manages the user wallpaper package. Run `python3 tools/signal.py` with Pillow to regenerate the artwork.
+
 ## Recommended KDE settings
 
 Install **IBM Plex Sans** and **IBM Plex Mono** before applying the global theme. On Fedora, install `ibm-plex-sans-fonts` and `ibm-plex-mono-fonts`. For the dashboard, add `ibm-plex-serif-fonts`. The Sans package includes Condensed. The fonts are available from [IBM Plex](https://github.com/IBM/plex).
 
 | KDE setting | Recommended setup |
 | --- | --- |
-| **Fonts** | Use **IBM Plex Sans Regular 10 pt** for general text and menus, **Medium 10 pt** for toolbars, **Semibold 10 pt** for window titles and **Regular 9 pt** for the smallest readable font. Use **IBM Plex Mono 10 pt** for fixed-width text. These are the global theme defaults. The optional Takt Plum profile uses **IBM Plex Mono 11 pt** in Konsole. |
+| **Fonts** | Use **IBM Plex Sans Regular 10 pt** for general text and menus, **Medium 10 pt** for toolbars, **Semibold 10 pt** for window titles and **Regular 9 pt** for the smallest readable font. Use **IBM Plex Mono 10 pt** for fixed-width text. These are the global theme defaults. Both optional Takt profiles use **IBM Plex Mono 11 pt** in Konsole. |
 | **Colors & Themes** | Apply the **Takt** global theme to get the matching Plasma style, light color scheme, icon theme and window decoration together. For the combination shown in the pink preview, set a custom accent of **`#E22686`**. The theme’s default accent is Swiss red **`#D52418`**. |
 | **Window Decorations** | For the sparse layout shown in the theme, keep the window menu button on the left and minimize, maximize and close on the right. |
 | **Display Configuration** | Use the monitor’s native resolution and choose a scale that makes desktop text comfortable. The dashboard was tested at **100%, 145% and 200%**. At 145%, start with a dashboard size of about **1248 × 952 logical pixels** and adjust it to fit your desktop. |
@@ -65,7 +110,7 @@ Select **Takt** under **Colors** for light application toolbars. Applications th
 
 ## Dolphin
 
-The optional Dolphin profile uses IBM Plex Sans, with 14px file and navigation labels and 12px group headings and status text at the default scale. The 48px toolbar has a white path field with a thin gray border. Large folder icons use a plum gradient with white pictograms. Places uses 16px monochrome icons, 32px rows and 48px rows for drives with capacity meters. The active location has a 4px accent stripe and semibold text. A neutral fill marks selected files and a square 2px outline marks keyboard focus.
+The optional Dolphin profile uses IBM Plex Sans, with 14px file and navigation labels and 12px status text at the default scale. The 48px toolbar has a white path field with a thin gray border. Large folder icons use a plum gradient with white pictograms. Places uses 16px monochrome icons and a 4px active location stripe. KDE handles row sizing, group headings, navigation and eject buttons. A neutral fill marks selected files and a square 2px outline marks keyboard focus.
 
 [Icon view](specimens/dolphin-icons.png), [Details view](specimens/dolphin-details.png) and [pink at 145% scale](specimens/dolphin-pink.png) show Dolphin in a test session. The default icon view uses 48px folders at a 96px vertical interval for single-line names. Saved zoom, font size, compact spacing, label wrapping and window width can change the grid. Dolphin controls the final status bar height, column widths and drive warnings. The Places panel remains resizable.
 
@@ -73,7 +118,7 @@ The profile omits folder collages from the default thumbnail plugins and keeps f
 
 After installing the theme, run `python3 dolphin/apply.py` for a new profile or `python3 dolphin/apply.py --upgrade` for an existing Takt profile. The profile builds a user-local Qt 6 style plugin. It needs a C++17 compiler, pkg-config, Qt 6 Widgets development files, qtpaths6 and moc. Open Dolphin from the application launcher or run `~/.local/share/takt/takt-dolphin --new-window`. An existing window can keep its previous style until reopened.
 
-The launcher scopes the native style and stylesheet to Dolphin. Plain `dolphin` uses the desktop application style. Other Qt 6 Widgets applications can opt in individually. For example, run `QT_PLUGIN_PATH="$HOME/.local/share/takt/qt6${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}" kdialog -style Takt --msgbox "Takt"`. The plugin draws selection, header, tab, button, text field, progress and menu states and delegates other controls to Breeze or Fusion.
+The launcher scopes the native style and stylesheet to Dolphin. Plain `dolphin` uses the desktop application style. Other Qt 6 Widgets applications can opt in individually. For example, run `QT_PLUGIN_PATH="$HOME/.local/share/takt/qt6${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}" kdialog -style Takt --msgbox "Takt"`. The Qt style uses square dialog buttons and tooltips, accent-colored menu markers, aligned checkboxes and radio buttons, and scrollbars that widen on hover. Plasma has its own matching scrollbar. The Qt details apply only to applications running the Takt widget style. To update an existing Takt Dolphin profile after installing the theme, run `python3 dolphin/apply.py --upgrade` and reopen Dolphin from the launcher.
 
 The profile preserves existing custom launchers and toolbars by stopping if it finds one. To undo this profile before removing Takt, run `python3 dolphin/apply.py --restore`. This restores the saved Dolphin preferences if they still match the profile and leaves your KDE color and button choices alone.
 
@@ -90,7 +135,7 @@ bash style/preview-app.sh kate
 bash style/preview-app.sh konsole
 ```
 
-The launcher builds the plugin in a temporary directory and uses it for that process. It requires the same Qt 6 build tools as the optional Dolphin profile. Takt styles the application chrome, including menus, toolbars and tabs. Kate’s editor colors and Konsole’s terminal palette come from their own settings. Select **Takt Plum** in Konsole for matching terminal colors.
+The launcher builds the plugin in a temporary directory and uses it for that process. It requires the same Qt 6 build tools as the optional Dolphin profile. Takt styles the application chrome, including menus, toolbars and tabs. Kate’s editor colors and Konsole’s terminal palette come from their own settings. Choose the same theme in both apps using the instructions below.
 
 ## Motion
 
@@ -102,9 +147,20 @@ The clock crossfades at each minute and the calendar slides between months. Syst
 
 Transitions follow Plasma’s animation speed. Choose **Instant** to disable motion while keeping live readings. Continuous animations pause when their cards scroll out of view.
 
-## Konsole
+## Konsole and Kate
 
-Select the **Takt Plum** profile in Konsole for an opaque paper-white terminal, IBM Plex Mono, a plum cursor and ANSI colors chosen for legibility on a light background.
+Run `bash install.sh` and reopen the applications. Choose a matching pair independently of your Plasma accent.
+
+| Theme | Paper | Cursor and keywords | Use |
+|---|---|---|---|
+| **Takt** | White | Swiss red cursor and deep red keywords | Matches the default desktop |
+| **Takt Plum** | Warm white | Plum | Matches the plum desktop and folder icons |
+
+- **Konsole** — Open **Settings → Switch Profile** and select **Takt** or **Takt Plum**. Both profiles use IBM Plex Mono 11 pt. To keep your current shell and shortcuts, edit your existing profile and choose the matching color scheme under **Appearance** instead.
+- **Konsole tabs** — Under **Settings → Configure Konsole → Tab Bar**, enable the custom stylesheet and select `~/.local/share/konsole/TaktTabs.qss` (or the equivalent under `$XDG_DATA_HOME`). The active tab follows the KDE accent. This setting applies across profiles. Disable the custom stylesheet before removing Takt.
+- **Kate** — Open **Settings → Configure Kate → Color Themes** and select **Takt** or **Takt Plum** as the default editor theme. For matching type, choose **IBM Plex Mono 11 pt** under **Fonts & Colors** or the font settings for your Kate version.
+
+Functions use terminal blue, strings use green, types use teal and numbers use ochre. Kate marks searches in gold and replacements in mint. Run `python3 tools/editor_themes.py` to rebuild the Takt terminal palette and both Kate themes. The existing Takt Plum terminal palette is an input.
 
 ## Card behavior
 

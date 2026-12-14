@@ -1,3 +1,4 @@
+import "Contrast.js" as Contrast
 import QtQuick
 import org.kde.kirigami as Kirigami
 
@@ -18,7 +19,7 @@ Rectangle {
         width: meter.displayed * meter.width
         height: meter.height
         id: fill
-        readonly property color accent: meter.fillAccent
+        readonly property color accent: Contrast.onLight(meter.fillAccent, meter.color)
         gradient: Gradient {
             GradientStop { position: 0; color: fill.accent }
             GradientStop { position: 1; color: Qt.rgba(fill.accent.r * .88, fill.accent.g * .88, fill.accent.b * .88, 1) }

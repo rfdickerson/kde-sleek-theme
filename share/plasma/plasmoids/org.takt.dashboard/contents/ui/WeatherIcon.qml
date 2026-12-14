@@ -1,3 +1,4 @@
+import "Contrast.js" as Contrast
 import QtQuick
 import QtQuick.Shapes
 import org.kde.kirigami as Kirigami
@@ -20,7 +21,7 @@ Item {
         NumberAnimation { from: 0; to: 4; duration: icon.cycle/2; easing.type: Easing.InOutSine }
         NumberAnimation { to: 0; duration: icon.cycle/2; easing.type: Easing.InOutSine }
     }
-    readonly property color accent: Kirigami.Theme.highlightColor
+    readonly property color accent: Contrast.onLight(Kirigami.Theme.highlightColor, Qt.rgba(1,1,1,1))
     readonly property bool wet: code >= 51
     readonly property bool snow: (code >= 71 && code <= 77) || code === 85 || code === 86
     width: 48; height: width

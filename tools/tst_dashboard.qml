@@ -1,5 +1,6 @@
 import QtQuick
 import QtTest
+import "../share/plasma/plasmoids/org.takt.dashboard/contents/ui/Contrast.js" as Contrast
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PC
 import "../share/plasma/plasmoids/org.takt.dashboard/contents/ui" as Takt
@@ -49,12 +50,24 @@ TestCase {
             verify(track.hslLightness > .8, "The unfilled track should stay light")
         }
     }
+    function test_contrast() {
+        const original = meter.fillAccent
+        for (const [input, expected] of [["#ef75b8", "#be5d93"], ["#ffffff", "#7e7e7e"],
+                                         ["#d52418", "#d52418"], ["#161616", "#161616"]]) {
+            meter.fillAccent = input
+            compare(meter.children[0].accent, expected)
+            verify((Contrast.luminance(meter.color) + .05) /
+                   (Contrast.luminance(meter.children[0].accent) + .05) >= 3)
+        }
+        meter.fillAccent = original
+    }
     function test_accent() {
         waitForPolish(board)
         waitForRendering(meter, 500)
-        const expected = cards(board)[0].Kirigami.Theme.highlightColor
+        const raw = cards(board)[0].Kirigami.Theme.highlightColor
         const image = grabImage(testRoot)
         for (const control of [meter, progress]) {
+            const expected = control === meter ? Contrast.onLight(raw, meter.color) : raw
             const y = control.height / 2
             const sampleX = control.width * .25
             const middle = pixelAt(image, control, sampleX, y)

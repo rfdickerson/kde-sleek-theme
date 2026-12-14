@@ -3,8 +3,15 @@
         "Id": "org.takt.desktop",
         "Name": "Takt",
         "Description": "Swiss-inspired light theme with IBM Plex and a red accent",
-        "Version": "1.5.0",
-        "License": "MIT"
+        "Version": "1.6.90",
+        "License": "MIT",
+        "Authors": [
+            {
+                "Name": "Takt contributors"
+            }
+        ],
+        "Website": "https://github.com/rfdickerson/kde-sleek-theme",
+        "BugReportUrl": "https://github.com/rfdickerson/kde-sleek-theme/issues"
     },
     "KPackageStructure": "Plasma/LookAndFeel"
 }

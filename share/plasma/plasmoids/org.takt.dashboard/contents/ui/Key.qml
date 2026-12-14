@@ -1,3 +1,4 @@
+import "Contrast.js" as Contrast
 import QtQuick
 import org.kde.kirigami as Kirigami
 import QtQuick.Controls as QQC
@@ -22,13 +23,14 @@ QQC.AbstractButton {
             opacity: key.lit ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: Kirigami.Units.shortDuration } }
             anchors.bottom: parent.bottom
-            width: parent.width; height: 3; color: key.Kirigami.Theme.highlightColor
+            width: parent.width; height: 3; color: key.primary ? "white" : Contrast.onLight(key.Kirigami.Theme.highlightColor, parent.color)
         }
-        Surface {
+        Rectangle {
             anchors.fill: parent
-            asset: "button"
             visible: key.visualFocus
-            prefix: "focus"
+            color: "transparent"
+            border.width: 2
+            border.color: key.primary ? "white" : Contrast.onLight(key.Kirigami.Theme.highlightColor, parent.color)
         }
     }
     contentItem: Item {

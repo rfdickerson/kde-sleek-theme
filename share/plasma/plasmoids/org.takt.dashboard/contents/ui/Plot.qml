@@ -1,3 +1,4 @@
+import "Contrast.js" as Contrast
 import QtQuick
 import QtQuick.Shapes
 import org.kde.kirigami as Kirigami
@@ -7,7 +8,7 @@ import QtQuick.Controls as QQC
 // stops reporting. Missing intervals are left empty, including at startup.
 Item {
     id: plot
-    readonly property color accent: Kirigami.Theme.highlightColor
+    readonly property color accent: Contrast.onLight(Kirigami.Theme.highlightColor, Qt.rgba(1,1,1,1))
     readonly property color ink: Kirigami.Theme.textColor
     required property int intervalMs
     required property int windowMs

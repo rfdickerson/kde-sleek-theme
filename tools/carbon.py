@@ -13,6 +13,12 @@ WIDGET = SHARE / "plasma/plasmoids/org.takt.dashboard/contents/images"
 ARCHIVE = "https://registry.npmjs.org/@carbon/icons/-/icons-11.93.0.tgz"
 DIGEST = "4bHefe+RadNACGH3cZuW6e8p6jOEHLV3K1SYn2LfJXXhwI9fHCQKB8n7jN/N9tFXeBier/3xU+ZQi45Ua04Oag=="
 ACTIONS = {
+    "document-new": "document--add", "document-print": "printer", "tab-new": "new-tab",
+    "zoom-in": "zoom--in", "zoom-out": "zoom--out", "zoom-fit-best": "fit-to-screen",
+    "list-remove": "subtract", "dialog-ok": "checkmark", "dialog-cancel": "close",
+    "help-about": "information", "help-contents": "help", "view-more": "overflow-menu--vertical",
+    "question": "help", "window-pin": "pin",
+    "edit-clear-locationbar-rtl": "close", "edit-clear-locationbar-ltr": "close",
     "go-previous": "arrow--left", "go-next": "arrow--right", "go-up": "arrow--up",
     "go-down": "arrow--down", "go-home": "home", "edit-find": "search", "search": "search",
     "application-menu": "menu", "view-refresh": "renew", "view-filter": "filter",
@@ -66,6 +72,8 @@ def export(archive, name, size, file):
     source = archive.extractfile(f"package/es/{name}/{size}.js").read().decode()
     icon = json.JSONDecoder(strict=False).raw_decode(source[source.index("= {")+2:])[0]
     attrs = {key: str(value) for key, value in icon["attrs"].items()}
+    if file.startswith("edit-clear-locationbar-"):
+        attrs["viewBox"] = "5 5 22 22"
     root = ET.Element("svg", attrs)
     root.append(ET.Comment(f" IBM Carbon {name.replace('--', '-')}, Copyright IBM Corp. 2016, 2023. Apache-2.0. Adapted for KDE. "))
     style = ET.SubElement(root, "style", id="current-color-scheme", type="text/css")

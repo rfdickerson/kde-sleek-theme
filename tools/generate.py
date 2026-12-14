@@ -102,7 +102,7 @@ class Sheet:
         self.parts.append(rect(76, self.y, w, h, '#ff00cc', f'id="{name}"'))
         self.y += h + 1
 
-    def frame(self, prefix, fill, edge=None, margin=None, weight=1, shade_fill=False):
+    def frame(self, prefix, fill, edge=None, margin=None, weight=1, shade_fill=False, rule=None):
         """Flat square nine-slice frame. Padding is independent of stroke width."""
         pre = prefix + '-' if prefix else ''
         size = 12
@@ -112,6 +112,8 @@ class Sheet:
                 x, y = [0, weight, weight+size][col], [0, weight, weight+size][row]
                 w, h = (weight if u else size), (weight if v else size)
                 color = edge if edge and (u or v) else fill
+                if rule and rule[0] in (u, v) and not (rule[0] == 'bottom' and u):
+                    color = rule[1]
                 geometry = f'x="{x}" y="{self.y+y}" width="{w}" height="{h}"'
                 if shade_fill and row:
                     # Share the gradient across each row of the nine-slice frame.
@@ -198,9 +200,11 @@ def controls():
     s = Sheet()
     s.hint('hint-focus-over-base')
     s.frame('base', 'ViewBackground', edge, (10, 7))
-    s.frame('hover', '-', '161616', 6)
+    s.frame('hover', '-', '161616', 1)
     for prefix in ('focus', 'focusframe'):
-        s.frame(prefix, '-', ring, 6, 2)
+        # Plasma extends overlays by their margin hints. Keep the accent
+        # aligned with the field by omitting its outer corner slices.
+        s.frame(prefix, '-', '-', 3, 3, rule=('bottom', ring))
     s.save('widgets/lineedit')
 
     s = Sheet()
@@ -222,7 +226,12 @@ def controls():
     for name in ('listitem', 'viewitem', 'menubaritem', 'pager'):
         s = Sheet()
         s.frame('normal', track if name == 'pager' else '-', margin=(8, 6))
-        s.frame('hover', '000000/.06', margin=(8, 4))
+        if name == 'viewitem':
+            # Milou uses the hover frame for its keyboard selection as well.
+            s.frame('hover', 'Highlight/.13', margin=(8, 4), weight=3, rule=('left', ring))
+            s.frame('selected+hover', 'Highlight', margin=(8, 4))
+        else:
+            s.frame('hover', '000000/.06', margin=(8, 4))
         s.frame('section', 'Background', margin=(8, 6))
         for prefix in ('pressed', 'selected', 'active'):
             s.frame(prefix, 'Highlight', margin=(8, 6))
@@ -241,6 +250,16 @@ def controls():
                rect(0, 4, 1, 16, '#'+line, 'id="vertical-line"')]
     s.y = 20
     s.save('widgets/line')
+
+    s = Sheet()
+    s.hint('hint-scrollbar-size', 8, 8)
+    for axis in ('horizontal', 'vertical'):
+        s.frame('background-' + axis, '-')
+    for prefix, color, inset in [('slider', edge, 3), ('mouseover-slider', '161616', 2)]:
+        s.frame(prefix, color)
+        for side in ('left', 'right', 'top', 'bottom'):
+            s.hint(f'{prefix}-hint-{side}-inset', inset, inset)
+    s.save('widgets/scrollbar')
 
     s = Sheet()
     s.hint('hint-handle-size', 18, 18)
@@ -287,6 +306,8 @@ if __name__ == '__main__':
     palette('Takt Rose', 'TaktRose', 'af1d66', '85184f', 'c22f7a')
     palette('Takt Blue', 'TaktBlue', '1856bd', '17458e', '326dcc')
     palette('Takt Graphite', 'TaktGraphite', '393939', '252525', '565656')
+    # KWin and the dashboard must each work when installed independently.
+    copyfile(ART.parent / 'ui/Contrast.js', SHARE / 'kwin/tabbox/org.takt.switcher/contents/ui/Contrast.js')
     panels()
     controls()
     for asset in ('button', 'bar_meter_horizontal', 'frame'):

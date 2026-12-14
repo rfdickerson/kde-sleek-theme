@@ -1,3 +1,4 @@
+import "Contrast.js" as Contrast
 import QtQuick
 import org.kde.kirigami as Kirigami
 
@@ -145,7 +146,7 @@ Card {
                 width: clock.cellWidth-4; height: days.count===42 ? 17 : 20
                 border.width: grid.enabled && clock.activeFocus && selected ? 2 : 0
                 border.color: clock.ink
-                color: selected ? clock.accent : hover.hovered ? Qt.alpha(clock.accent, .18) : "transparent"
+                color: selected ? clock.accent : hover.hovered ? Qt.alpha(clock.Kirigami.Theme.highlightColor, .18) : "transparent"
                 Behavior on color {
                     enabled: grid.enabled && clock.motion && !slide.running
                     ColorAnimation { duration: Kirigami.Units.shortDuration }
@@ -153,7 +154,7 @@ Card {
                 Label {
                     anchors.centerIn: parent; text: dateValue.getDate(); size: 13
                     strong: selected
-                    color: selected ? clock.Kirigami.Theme.highlightedTextColor : dateValue.getMonth() === grid.month.getMonth() ? clock.ink : clock.secondary
+                    color: selected ? Contrast.textOn(clock.accent) : dateValue.getMonth() === grid.month.getMonth() ? clock.ink : clock.secondary
                 }
                 HoverHandler { id: hover }
                 TapHandler { onTapped: { clock.forceActiveFocus(); clock.following = false; clock.picked = dateValue } }
