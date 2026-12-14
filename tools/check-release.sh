@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
-out="$root/dist/1.7.0-beta.1/initial"
+out="$root/dist/${1:-1.7.0-beta.2}/initial"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 export HOME="$work/home" XDG_CONFIG_HOME="$work/config" XDG_DATA_HOME="$work/data"
@@ -40,7 +40,7 @@ cp share/konsole/Takt.profile "$XDG_DATA_HOME/konsole/"
 bash install.sh --remove
 test ! -e "$XDG_DATA_HOME/plasma/plasmoids/org.takt.dashboard"
 export XDG_DATA_HOME="$work/store"
-for spec in PlasmaStyle:Plasma/Theme Dashboard:Plasma/Applet Switcher:KWin/WindowSwitcher Global:Plasma/LookAndFeel; do
+for spec in PlasmaStyle:Plasma/Theme Dashboard:Plasma/Applet Panel:Plasma/Applet Switcher:KWin/WindowSwitcher Global:Plasma/LookAndFeel; do
     kpackagetool6 -t "${spec#*:}" -i "$out"/*/Takt-"${spec%:*}".zip
 done
 kpackagetool6 -t KWin/Decoration -i "$PWD/share/kwin/decorations/org.takt.kwin"
@@ -49,4 +49,5 @@ test -f "$XDG_DATA_HOME/icons/Takt/index.theme"
 mkdir -p "$XDG_DATA_HOME/color-schemes"
 cp "$out"/store/*.colors "$XDG_DATA_HOME/color-schemes/"
 for file in "$out"/store/*.colors; do cmp "$file" "share/color-schemes/$(basename "$file")"; done
+node tools/check-layout.cjs "$XDG_DATA_HOME"
 echo 'Release package checks passed'

@@ -18,3 +18,12 @@ name=takt
 [kwinrc][org.kde.kdecoration2]
 library=org.kde.kwin.aurorae
 theme=org.takt.kwin
+
+[Wallpaper]
+Image=TaktSlate
+
+[ksplashrc][KSplash]
+Theme=org.takt.desktop
+
+[kwinrc][TabBox]
+LayoutName=org.takt.switcher

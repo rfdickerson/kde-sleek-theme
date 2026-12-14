@@ -1,6 +1,6 @@
 # Takt for KDE Plasma 6
 
-**1.7.0 Beta 1** · [Release notes](release/NOTES.md) · [Installation](#use-it) · [Credits](NOTICE.md) · [Report a bug](https://github.com/rfdickerson/kde-sleek-theme/issues)
+**1.7.0 Beta 2** · [Release notes](release/NOTES.md) · [Installation](#use-it) · [Credits](NOTICE.md) · [Report a bug](https://github.com/rfdickerson/kde-sleek-theme/issues)
 
 Takt is a light, Swiss-inspired theme for Plasma 6. It pairs IBM Plex typography with [IBM Carbon](https://www.carbondesignsystem.com/) icons, a coordinated set of desktop styles and an optional six-part dashboard.
 
@@ -18,18 +18,21 @@ The same restraint guides motion. When the calendar slides to another month, the
 
 ## Use it
 
-Download the [complete Plasma 6 bundle](https://github.com/rfdickerson/kde-sleek-theme/releases) or use this checkout. Install IBM Plex Sans, Mono and Serif for the intended typography. The optional Dolphin profile and login screen have separate installation steps.
+Download the [complete Plasma 6 bundle](https://github.com/rfdickerson/kde-sleek-theme/raw/main/Takt-Plasma6.zip) or use this checkout. Install IBM Plex Sans, Mono and Serif for the intended typography. The optional Dolphin profile and login screen have separate installation steps.
 
 1. From the unpacked folder, run `bash install.sh` as your usual desktop user. The installer copies the theme packages into your XDG data directory, normally `~/.local/share`.
-2. Open **System Settings → Colors & Themes → Global Theme**. Choose **Takt** and apply the appearance settings. Or choose **Takt** separately in **Plasma Style** and **Colors**.
-3. Right-click the desktop, open **Add Widgets**, and drag **Takt Dashboard** onto your desktop. The widget also works with other Plasma styles.
+2. In **System Settings → Colors & Themes → Global Theme**, choose **Takt**. Select **Desktop layout** for the top panel and slate grey desktop. This replaces your existing panels and widgets. Choose appearance only to keep their placement.
+
+   ![Takt desktop layout with representative windows](share/plasma/look-and-feel/org.takt.desktop/contents/previews/preview.png)
+
+3. Optional — Right-click the desktop, open **Add Widgets**, and drag **Takt Dashboard** onto your desktop. The widget also works with other Plasma styles.
 4. The dashboard requests 1248 × 952 logical pixels for the illustrated layout. If an existing widget looks small, resize it to that size. Plasma applies the display scale automatically. The 24-pixel gaps scale with the dashboard. Narrow and portrait widgets switch to one column. Short views scroll vertically so labels stay readable. For separate cards, add several copies and choose one card in each widget’s settings.
 
-**Takt is light-only.** Its panels and dashboard keep their light gray and white backgrounds with dark text even when apps use a dark color scheme. Choose your accent in **System Settings → Colors & Themes → Colors**. Progress bars, sliders, switches, selections and dashboard graphs follow that color. The default is Swiss red (`#D52418`). If you prefer the previous blue, choose `#0F62FE`.
+**Takt uses light application surfaces.** The top panel follows the active title bar gradient, with white text and icons. Choose your accent in **System Settings → Colors & Themes → Colors**. Progress bars, sliders, switches, selections and dashboard graphs follow that color. The default is Swiss red (`#D52418`). If you prefer the previous blue, choose `#0F62FE`.
 
 Takt uses new package IDs. If you used the theme under its previous name, the old packages and widget settings stay in place. Select Takt and add Takt Dashboard separately.
 
-The global theme selects the Plasma style, color scheme, Takt icons, fonts and KWin decoration. Breeze supplies icons outside the Carbon set. Use **Plasma Style** alone to keep your current fonts and window borders. Wallpaper and desktop layout stay yours. The preview uses a neutral gray background (`#E4E4E1`).
+The global theme selects the Plasma style, color scheme, Takt icons, fonts and KWin decoration. Breeze supplies icons outside the Carbon set. Use **Plasma Style** alone to keep your current fonts and window borders. The default desktop is clear. The 38-pixel panel includes a launcher, workspace switcher, grouped tasks for the current desktop, system tray and clock. Takt Panel supplies the shadowed accent treatment and semibold captions. It uses Plasma 6.8 panel internals and replaces some app-provided icons, which may hide details in the original artwork.
 
 ## KRunner
 
@@ -53,7 +56,7 @@ Switch back to **Thumbnail Grid** or another layout before uninstalling Takt.
 
 ## Desktop wallpaper
 
-Choose **Takt — Folio** in Desktop and Wallpaper settings for layered paper and a vermilion disc. The installer keeps your current wallpaper.
+The layout uses Plasma’s solid color plugin with Slate Grey (`#708090`). The complete bundle also includes **Takt — Slate** for the wallpaper picker. Choose **Takt — Folio** in Desktop and Wallpaper settings for layered paper and a vermilion disc. The installer keeps your current wallpaper.
 
 ## Login and lock screens
 
@@ -82,7 +85,7 @@ Install **IBM Plex Sans** and **IBM Plex Mono** before applying the global theme
 | **Colors & Themes** | Apply the **Takt** global theme to get the matching Plasma style, light color scheme, icon theme and window decoration together. For the combination shown in the pink preview, set a custom accent of **`#E22686`**. The theme’s default accent is Swiss red **`#D52418`**. |
 | **Window Decorations** | For the sparse layout shown in the theme, keep the window menu button on the left and minimize, maximize and close on the right. |
 | **Display Configuration** | Use the monitor’s native resolution and choose a scale that makes desktop text comfortable. The dashboard was tested at **100%, 145% and 200%**. At 145%, start with a dashboard size of about **1248 × 952 logical pixels** and adjust it to fit your desktop. |
-| **Wallpaper** | Choose a solid neutral gray such as **`#E4E4E1`** to match the preview and keep the white cards distinct. |
+| **Wallpaper** | Use **Slate Grey** (`#708090`) for the default layout. |
 | **Animation speed** | Start with Plasma’s default speed. Choose **Instant** if you prefer a still dashboard with live readings. |
 
 ## Included color schemes
@@ -177,7 +180,7 @@ The screenshot uses example data from `tools/Preview.qml`. No example accounts, 
 
 Tested on Fedora with Plasma 6.8.4 and Qt 6.12.1. The dashboard uses KDE System Monitor, Plasma NetworkManager, and private Plasma battery, power-profile and MPRIS QML modules. Distribution packaging and private interfaces can vary across Plasma versions. The Plasma style works independently.
 
-To remove, switch to another theme, remove the dashboard from the desktop and run `bash install.sh --remove` from the same folder. The installer checks for changed files before copying or removing anything. Widget preferences are managed by Plasma.
+To remove, switch to another theme, remove Takt Panel and any dashboard widgets and run `bash install.sh --remove` from the same folder. Removing packages does not restore a previous panel layout. The installer checks for changed files before copying or removing anything. Widget preferences are managed by Plasma.
 
 ## Carbon assets
 
@@ -194,6 +197,8 @@ The adapted icons come from [@carbon/icons 11.93.0](https://registry.npmjs.org/@
 If you enjoy using Takt, you can [buy me a coffee](https://buymeacoffee.com/rfdickerson).
 
 ## Development
+
+The slate desktop layout is a local update after Beta 1. Build with `python3 tools/release.py --local` and run `bash tools/check-release.sh desktop` with Node.js available. The published Beta 1 predates this layout.
 
 The generated SVGs and color files are included. Run `python3 tools/generate.py` for Plasma and `python3 tools/folders.py` for the folder icons. With Qt 6 development tools and Plasma installed, run these commands from the project root. Use your distribution’s Qt 6 tool paths if needed.
 

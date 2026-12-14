@@ -1,6 +1,7 @@
 """Generate the installable KSvg nine-slice assets. Uses only the standard library."""
 from pathlib import Path
 from shutil import copyfile
+import panel
 
 SHARE = Path(__file__).resolve().parents[1] / 'share'
 STYLE = SHARE / 'plasma/desktoptheme/takt'
@@ -310,5 +311,9 @@ if __name__ == '__main__':
     copyfile(ART.parent / 'ui/Contrast.js', SHARE / 'kwin/tabbox/org.takt.switcher/contents/ui/Contrast.js')
     panels()
     controls()
+    for path in STYLE.rglob('panel-background.svg'):
+        path.write_bytes(panel.panel(path.read_bytes()))
+    tasks = SHARE / 'plasma/plasmoids/org.takt.folio.tray/contents/images/tasks.svg'
+    tasks.write_bytes(panel.tasks((STYLE / 'widgets/tasks.svg').read_bytes()))
     for asset in ('button', 'bar_meter_horizontal', 'frame'):
         copyfile(STYLE / f'widgets/{asset}.svg', ART / f'{asset}.svg')

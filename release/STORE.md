@@ -1,6 +1,6 @@
 # Takt on the KDE Store
 
-Copy the description for each listing below. Use the **1.7.0 Beta 1** label and **1.6.90** numeric package version. Attach the indicated file from `dist/1.7.0-beta.1/initial/store/`. Use the corresponding preview from the repository as the first screenshot. Each component can be installed separately. The GitHub bundle includes all of them.
+Copy the description for each listing below. For updated components use the **1.7.0 Beta 2** label and **1.6.91** numeric package version. Attach the indicated file from `dist/1.7.0-beta.2/initial/store/`. Use the corresponding preview from the repository as the first screenshot. Each component can be installed separately. The GitHub bundle includes all of them.
 
 ## Takt — Plasma Style
 
@@ -52,13 +52,19 @@ Red, black and gray geometry frames an open center for a lock screen clock or de
 
 A fan of warm paper and a single vermilion disc. The left side stays clear for icons. AI-generated artwork, 1672 × 941 pixels. Disclose AI generation in the upload form and verify current category eligibility before submission.
 
+## Takt Panel
+
+**Plasma 6 Applets** · `Takt-Panel.zip` · [Desktop preview](../share/plasma/look-and-feel/org.takt.desktop/contents/previews/preview.png)
+
+Add once to a horizontal panel for a contrast-adjusted accent gradient, white icons and semibold task titles. Uses Plasma 6.8 visual internals and changes some tray artwork, including 1Password and ChatGPT. Generic icons can hide details in app-provided images. Remove the widget to restore the underlying appearance. MIT with Carbon icons under Apache 2.0.
+
 ## Takt — Global Theme
 
 **Global Themes (Plasma 6)** · `linked/store/Takt-Global.zip` only · [Controls](../controls.png) · [Tray](../specimens/takt-tray.png)
 
-Takt brings Swiss typography, light surfaces and a restrained red accent to Plasma 6. Apply the appearance settings to coordinate your application colors, Plasma controls, icons and fonts. Your current window decoration, wallpaper and panel layout stay in place.
+Takt brings Swiss typography, light surfaces and a restrained red accent to Plasma 6. Apply the appearance settings to coordinate your application colors, Plasma controls, icons and fonts. Choose Desktop layout for a slate grey background and a compact top panel. This replaces existing panels and desktop widgets. Appearance only keeps your layout. The Store edition preserves your window decoration.
 
-Install IBM Plex Sans and Mono first. The task switcher and dashboard are optional separate downloads. For matching window decorations, terminal and editor colors, and an optional Dolphin style, use the complete GitHub bundle instead of mixing installation methods.
+Install IBM Plex Sans and Mono first. Takt Panel and the task switcher are dependencies. The dashboard is optional. For matching window decorations, terminal and editor colors, and an optional Dolphin style, use the complete GitHub bundle instead of mixing installation methods.
 
 ## Shared footer
 

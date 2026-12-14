@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Id": "TaktSlate",
+        "Name": "Takt — Slate",
+        "License": "MIT",
+        "Version": "1.6.91",
+        "Authors": [
+            {
+                "Name": "Takt contributors"
+            }
+        ],
+        "Website": "https://github.com/rfdickerson/kde-sleek-theme",
+        "BugReportUrl": "https://github.com/rfdickerson/kde-sleek-theme/issues"
+    }
+}

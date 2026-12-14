@@ -8,15 +8,16 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.7.0-beta.1"
-KDE_VERSION = "1.6.90"
+VERSION = "1.7.0-beta.2"
+KDE_VERSION = "1.6.91"
 PACKAGES = {
     "PlasmaStyle": "plasma/desktoptheme/takt",
+    "Panel": "plasma/plasmoids/org.takt.folio.tray",
     "Dashboard": "plasma/plasmoids/org.takt.dashboard",
     "Switcher": "kwin/tabbox/org.takt.switcher",
     "Global": "plasma/look-and-feel/org.takt.desktop",
 }
-PROVIDERS = ("colorschemes", "icons", "plasma-themes")
+PROVIDERS = ("colorschemes", "icons", "plasma-themes", "plasmoids", "kwinswitcher")
 
 
 def tree(path):
@@ -59,7 +60,9 @@ def build(out, ids):
                 continue
             files[folder + "/" + name] = content
     for meta in share.rglob("metadata.json"):
-        if json.loads(meta.read_text())["KPlugin"]["Version"] != KDE_VERSION:
+        updated = {PACKAGES[k] for k in ("PlasmaStyle", "Panel", "Global")} | {"wallpapers/TaktSlate"}
+        expected = KDE_VERSION if meta.parent.relative_to(share).as_posix() in updated else "1.6.90"
+        if json.loads(meta.read_text())["KPlugin"]["Version"] != expected:
             raise ValueError(f"Unexpected version: {meta}")
     archive(github / f"Takt-Plasma6-{VERSION}.zip", {"Takt/" + n: b for n, b in files.items()})
     for kind, folder in PACKAGES.items():
@@ -69,8 +72,13 @@ def build(out, ids):
         if kind == "Global":
             # The Store extracts Aurorae decorations into a different directory
             # from KWin/Decoration. Leave the user's current border in place.
-            package["contents/defaults"] = package["contents/defaults"].split(b"[kwinrc]")[0]
-            package["contents/previews/preview.png"] = files["controls.png"]
+            # The layout script sets native solid color without needing the
+            # GitHub-only named image. Retain splash and switcher defaults.
+            sections = package["contents/defaults"].split(b"\n\n")
+            package["contents/defaults"] = b"\n\n".join(
+                section for section in sections
+                if not section.startswith((b"[kwinrc][org.kde.kdecoration2]", b"[Wallpaper]"))
+            )
             if ids:
                 meta = json.loads(package["metadata.json"])
                 meta["X-KPackage-Dependencies"] = [
@@ -95,13 +103,14 @@ def build(out, ids):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--store-ids", type=Path, help="JSON with published KDE Store product IDs")
+    parser.add_argument("--local", action="store_true", help="Keep published release artifacts untouched")
     args = parser.parse_args()
     ids = None
     if args.store_ids:
         ids = json.loads(args.store_ids.read_text())
-        if set(ids) != set(PROVIDERS) or any(type(n) is not int or n < 1 for n in ids.values()) or len(set(ids.values())) != 3:
-            parser.error("Supply three distinct positive product IDs for " + ", ".join(PROVIDERS))
-    dest = ROOT / "dist" / VERSION / ("linked" if ids else "initial")
+        if set(ids) != set(PROVIDERS) or any(type(n) is not int or n < 1 for n in ids.values()) or len(set(ids.values())) != len(PROVIDERS):
+            parser.error("Supply distinct positive product IDs for " + ", ".join(PROVIDERS))
+    dest = ROOT / "dist" / ("desktop" if args.local else VERSION) / ("linked" if ids else "initial")
     with TemporaryDirectory() as tmp:
         stage = Path(tmp)
         build(stage, ids)

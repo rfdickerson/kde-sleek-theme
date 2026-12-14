@@ -44,6 +44,8 @@ PLACES = {
     "drive-removable-media-usb": "storage-pool", "user-trash-full": "trash-can",
 }
 STATUS = {
+    "brightness-high": "sun", "brightness-low": "brightness-contrast",
+    **{f"network-wireless-{level}": "wifi" for level in range(0, 101, 20)},
     "audio-volume-muted": "volume--mute",
     "audio-volume-low": "volume--down",
     "audio-volume-medium": "volume--down",
@@ -82,6 +84,16 @@ def export(archive, name, size, file):
     for part in icon["content"]:
         assert part["elem"] in {"path", "circle", "rect", "polygon"} and "content" not in part
         ET.SubElement(group, part["elem"], {k: str(v) for k, v in part["attrs"].items()})
+    if name == "wifi" and file.startswith("network-wireless-"):
+        # Carbon draws a dot and three arcs from the center out. Dim partial
+        # arcs to preserve the six strength levels reported by Plasma.
+        level = int(file.rsplit("-", 1)[1])
+        for shape, opacity in zip(group, {
+            0: (1, .16, .16, .16), 20: (1, .6, .16, .16),
+            40: (1, 1, .16, .16), 60: (1, 1, 1, .16),
+            80: (1, 1, 1, .55), 100: (1, 1, 1, 1)
+        }[level], strict=True):
+            shape.set("opacity", str(opacity))
     if file == "audio-volume-low":
         # The first path in the pinned volume-down glyph is the sound wave.
         group.remove(group[0])
@@ -91,19 +103,30 @@ def export(archive, name, size, file):
     return ET.tostring(root, encoding="unicode") + "\n"
 
 
+TRAY = SHARE / "plasma/plasmoids/org.takt.folio.tray/contents/images"
+PANEL_ICONS = {
+    "1password": "keychain", "chatgpt": "chat", "chrome": "globe",
+    "dolphin": "folder", "discover": "shopping--bag", "settings": "settings--adjust",
+    "kate": "code", "konsole": "terminal", "update-high": "update-now",
+    "update-medium": "cloud--download", "update-low": "download",
+    "update-busy": "renew", "update-none": "update-complete", "application": "application",
+}
+
+
 def generate(path):
     if hashlib.sha512(path.read_bytes()).digest() != base64.b64decode(DIGEST):
         raise SystemExit(f"Expected the unmodified archive from {ARCHIVE}")
     with tarfile.open(path) as archive:
         for directory, icons, size in [(THEME/"actions", ACTIONS, 16), (THEME/"small", PLACES, 20),
-                                       (THEME/"status", STATUS, 20), (WIDGET/"carbon", GLYPHS, 20)]:
+                                       (THEME/"status", STATUS, 20), (WIDGET/"carbon", GLYPHS, 20),
+                                       (TRAY, PANEL_ICONS, 20)]:
             directory.mkdir(parents=True, exist_ok=True)
             for file, name in icons.items():
                 svg = export(archive, name, size, file)
                 (directory / (file + ".svg")).write_text(svg)
                 if directory.parent == THEME:
                     (directory / (file + "-symbolic.svg")).write_text(svg)
-        for directory in (THEME, WIDGET/"carbon"):
+        for directory in (THEME, WIDGET/"carbon", TRAY):
             (directory/"LICENSE-Carbon.txt").write_bytes(archive.extractfile("package/LICENSE").read())
             (directory/"NOTICE-Carbon.txt").write_text(
                 f"IBM Carbon icons, Copyright IBM Corp. 2016, 2023. Apache-2.0.\nSource: {ARCHIVE}\n"
